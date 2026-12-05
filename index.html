@@ -2,392 +2,635 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#a9162c">
-<title>Blood Network | মানবতার নেটওয়ার্ক</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#c91f36">
+<title>Blood Network</title>
+
 <style>
 :root{
- --red:#b51f36;--red2:#df354c;--soft:#fff0f2;
- --bg:#f5f6fa;--card:#fff;--text:#202638;--muted:#81899a;
- --line:#edf0f4;--green:#16a36a;--shadow:0 5px 22px rgba(25,35,55,.055);
+ --red:#c91f36;
+ --red2:#ed4054;
+ --bg:#f5f6fa;
+ --card:#fff;
+ --text:#202331;
+ --muted:#858b9b;
+ --line:#eceef3;
+ --green:#159b68;
 }
-body.dark{
- --bg:#101522;--card:#1b2434;--text:#f0f3fa;
- --muted:#a0aabd;--line:#303b4d;--soft:#39212c;
- --shadow:0 5px 22px #0003;
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Sans Bengali",sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--text);transition:.2s}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
-.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:85px}
-.header{background:linear-gradient(135deg,#a5122c,#d7354c);color:white;padding:16px 17px 23px;border-radius:0 0 25px 25px}
+.app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:82px}
+header{
+ background:linear-gradient(135deg,#a9142b,#e83c52);
+ color:white;padding:19px 17px 23px;
+ border-radius:0 0 25px 25px;
+}
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:43px;height:43px;background:white;color:var(--red);border-radius:14px;display:grid;place-items:center;font-size:25px}
-.brand h1{font:700 18px Poppins,sans-serif}
-.brand small{font-size:11px;opacity:.85}
-.head-actions{display:flex;gap:8px}
-.head-actions button{border:1px solid #ffffff44;background:#ffffff1c;color:white;width:36px;height:36px;border-radius:11px;font-size:17px}
-.welcome{margin-top:24px}
-.welcome h2{font-size:23px;line-height:1.4}
-.welcome p{font-size:13px;opacity:.9;margin-top:3px}
-.urgent{margin-top:19px;background:white;color:#222;border-radius:16px;padding:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 7px 20px #650b1922}
-.urgent h3{font-size:16px}
-.urgent p{font-size:11px;color:#81899a}
-.btn-red{background:var(--red);color:white;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px}
-.content{padding:16px}
-.page{display:none;animation:fade .2s}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:19px}
+.logo-icon{background:#fff;color:var(--red);padding:9px;border-radius:13px}
+.icon-btn{border:0;background:#ffffff25;color:white;border-radius:12px;padding:10px;font-size:18px}
+.greeting{margin-top:22px}
+.greeting h2{margin:0 0 6px;font-size:23px}
+.greeting p{margin:0;color:#ffe1e5;font-size:13px}
+.content{padding:15px}
+.card{
+ background:var(--card);border-radius:17px;padding:16px;
+ margin-bottom:13px;border:1px solid var(--line);
+ box-shadow:0 3px 15px #18213b08;
+}
+.section-title{font-size:17px;font-weight:800;margin:18px 2px 12px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.service{
+ border:1px solid var(--line);background:white;border-radius:16px;
+ padding:16px 12px;text-align:left;color:var(--text);
+}
+.service .emoji{font-size:25px;display:block;margin-bottom:10px}
+.service b{font-size:14px}
+.service small{display:block;color:var(--muted);margin-top:5px}
+.primary{
+ background:var(--red);color:white;border:0;border-radius:12px;
+ padding:13px 16px;font-weight:700;width:100%;
+}
+.secondary{
+ background:#fff0f2;color:var(--red);border:0;
+ border-radius:11px;padding:11px 13px;font-weight:700;
+}
+.outline{
+ background:white;border:1px solid var(--line);
+ color:var(--text);border-radius:11px;padding:11px 13px;
+}
+.row{display:flex;align-items:center;gap:11px}
+.between{justify-content:space-between}
+.muted{color:var(--muted);font-size:12px}
+.tag{font-size:11px;padding:5px 9px;border-radius:30px;background:#e8f7ef;color:#128254;font-weight:700}
+.blood{background:#fff0f2;color:var(--red);font-weight:800;padding:9px;border-radius:11px}
+.stat{background:#fff;border-radius:14px;padding:14px;border:1px solid var(--line)}
+.stat strong{font-size:23px;color:var(--red);display:block}
+.stat small{color:var(--muted)}
+.person{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.avatar{width:43px;height:43px;background:#ffeaed;color:var(--red);border-radius:50%;display:grid;place-items:center;font-weight:800}
+.person-info{flex:1;min-width:0}
+.person-info b{font-size:14px}
+.person-info small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+input,select,textarea{
+ width:100%;padding:13px;border:1px solid #e3e5ec;
+ border-radius:11px;background:white;color:var(--text);
+ outline:none;margin-top:6px;margin-bottom:13px;
+}
+label{font-size:13px;font-weight:700}
+textarea{min-height:80px;resize:vertical}
+.form-title{font-size:20px;font-weight:800;margin:5px 0 18px}
+.nav{
+ position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+ width:100%;max-width:520px;background:white;
+ border-top:1px solid var(--line);display:flex;
+ justify-content:space-around;padding:9px 2px calc(9px + env(safe-area-inset-bottom));
+ z-index:10;
+}
+.nav button{border:0;background:none;color:#9298a6;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.nav button span{font-size:20px}
+.nav button.active{color:var(--red);font-weight:800}
+.page{display:none}
 .page.active{display:block}
-@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.search{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:11px 13px;display:flex;gap:8px;box-shadow:var(--shadow);margin-bottom:16px}
-.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--text)}
-.search button{background:var(--red);color:white;border:0;border-radius:9px;padding:8px 13px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:22px}
-.stat{background:var(--card);padding:14px 10px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
-.stat .ico{font-size:20px}
-.stat strong{display:block;font:700 22px Poppins;color:var(--red);margin-top:5px}
-.stat small{color:var(--muted);font-size:11px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:21px 0 12px}
-.section-head h3{font-size:17px}
-.section-head span{font-size:12px;color:var(--muted)}
-.services{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.service{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:13px 3px;text-align:center;box-shadow:var(--shadow);color:var(--text)}
-.service i{font-style:normal;font-size:24px;display:block;margin-bottom:6px}
-.service span{font-size:11px;font-weight:600}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:15px;margin-bottom:12px;box-shadow:var(--shadow)}
-.card-title{font-size:17px;font-weight:700;margin-bottom:12px}
-.post-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.avatar{width:41px;height:41px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:22px}
-.post-top b{font-size:14px}
-.muted{color:var(--muted);font-size:11px}
-.post-text{font-size:14px;line-height:1.7;white-space:pre-wrap}
-.post-actions{display:flex;gap:7px;margin-top:13px;border-top:1px solid var(--line);padding-top:11px}
-.post-actions button{border:0;background:var(--bg);color:var(--muted);border-radius:8px;padding:8px 10px;font-size:12px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:10px;margin:6px 0;outline:none}
-textarea{min-height:90px;resize:vertical}
-label{font-size:13px;color:var(--muted)}
-.form-btn{width:100%;padding:13px;background:var(--red);color:white;border:0;border-radius:11px;font-weight:700;margin-top:8px}
-.group-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
-.group{background:var(--soft);color:var(--red);border-radius:12px;padding:13px;text-align:center;font:700 18px Poppins;border:1px solid #e9c4cc}
-.donor{display:flex;align-items:center;gap:11px}
-.blood{background:var(--red);color:white;border-radius:10px;padding:8px;font:700 15px Poppins}
-.donor-info{flex:1;min-width:0}
-.donor-info b{font-size:14px}
-.donor-info p{font-size:12px;color:var(--muted)}
-.badge{font-size:10px;color:var(--green);background:#e7f8f0;padding:4px 7px;border-radius:20px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:9px 3px max(9px,env(safe-area-inset-bottom));z-index:10}
-.bottom button{background:none;border:0;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px}
-.bottom button span{font-size:20px}
-.bottom button.active{color:var(--red);font-weight:700}
-.drawer-overlay{position:fixed;inset:0;background:#0007;z-index:20;display:none}
-.drawer-overlay.show{display:block}
-.drawer{position:fixed;z-index:21;left:-290px;top:0;height:100%;width:275px;background:var(--card);padding:20px;transition:.25s}
-.drawer.show{left:0}
-.drawer-head{background:linear-gradient(135deg,#a5122c,#d7354c);padding:20px;border-radius:15px;color:white;margin-bottom:18px}
-.drawer-head b{font-size:18px}
-.menu-item{display:flex;gap:12px;padding:13px 9px;border-radius:9px;font-weight:600;font-size:14px;cursor:pointer}
-.menu-item:hover{background:var(--soft);color:var(--red)}
-.founder{background:linear-gradient(145deg,#a5122c,#dc4054);color:white;text-align:center;border-radius:19px;padding:25px 18px;margin-bottom:14px}
-.founder-icon{width:85px;height:85px;border-radius:50%;border:3px solid white;background:#ffffff22;margin:auto;display:grid;place-items:center;font-size:39px}
-.founder h2{font:700 21px Poppins;margin-top:13px}
-.founder p{font-size:13px;opacity:.9}
-.founder-label{display:inline-block;background:#ffffff22;padding:6px 13px;border-radius:20px;font-size:11px;margin-top:9px}
-.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
-.notice{background:var(--soft);color:var(--red);padding:12px;border-radius:10px;font-size:12px;line-height:1.6;margin-bottom:12px}
-.footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
+.notice{background:#fff1f2;border:1px solid #ffd5da;border-radius:14px;padding:14px}
+.notice b{color:var(--red)}
+.divider{border:0;border-top:1px solid var(--line);margin:13px 0}
+.modal{
+ display:none;position:fixed;inset:0;background:#11182788;
+ z-index:30;align-items:flex-end;justify-content:center;
+}
+.modal.show{display:flex}
+.modal-inner{
+ background:white;width:100%;max-width:520px;max-height:90vh;
+ overflow:auto;border-radius:23px 23px 0 0;padding:20px;
+}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:17px}
+.close{border:0;background:#f1f2f5;border-radius:50%;width:34px;height:34px}
+.check{display:flex;gap:9px;align-items:flex-start;font-size:12px;margin:10px 0}
+.check input{width:auto;margin:0}
+.empty{text-align:center;padding:25px;color:var(--muted)}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 <div class="app">
 
-<header class="header">
+<header>
  <div class="top">
-  <div class="brand">
-   <div class="logo">🩸</div>
-   <div><h1>Blood Network</h1><small>মানবতার ডিজিটাল প্ল্যাটফর্ম</small></div>
-  </div>
-  <div class="head-actions">
-   <button onclick="toggleTheme()" title="Theme">☾</button>
-   <button onclick="go('notifications')" title="Notifications">♧</button>
-   <button onclick="toggleDrawer()" title="Menu">☰</button>
-  </div>
+  <div class="logo"><span class="logo-icon">🩸</span> BLOOD NETWORK</div>
+  <button class="icon-btn" onclick="showPage('notifications')">🔔</button>
  </div>
- <div class="welcome">
-  <h2>স্বাগতম Blood Network-এ ❤️</h2>
-  <p>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</p>
- </div>
- <div class="urgent">
-  <div><h3>🚨 জরুরি রক্ত প্রয়োজন?</h3><p>রক্তের আবেদন করুন, সাহায্য পৌঁছে দিন।</p></div>
-  <button class="btn-red" onclick="go('request')">আবেদন করুন</button>
+ <div class="greeting">
+  <h2>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</h2>
+  <p>মানবতার পাশে, রক্তদাতার সাথে।</p>
  </div>
 </header>
 
-<div class="content">
+<main class="content">
 
-<section class="page active" id="home">
- <div class="search">
-  <input id="homeSearch" placeholder="রক্তদাতা, এলাকা বা পোস্ট খুঁজুন...">
-  <button onclick="go('donors')">খুঁজুন</button>
+<!-- HOME -->
+<section id="home" class="page active">
+ <div class="notice">
+  <b>🩸 জরুরি রক্ত প্রয়োজন?</b>
+  <p class="muted">আপনার প্রয়োজনীয় রক্তের জন্য আবেদন করুন।</p>
+  <button class="primary" onclick="showPage('request')">+ রক্তের আবেদন করুন</button>
  </div>
- <div class="stats">
-  <div class="stat"><div class="ico">👥</div><strong id="memberStat">০</strong><small>সদস্য</small></div>
-  <div class="stat"><div class="ico">🩸</div><strong id="donorStat">০</strong><small>রক্তদাতা</small></div>
-  <div class="stat"><div class="ico">🚨</div><strong id="requestStat">০</strong><small>আবেদন</small></div>
+
+ <div class="section-title">আমাদের নেটওয়ার্ক</div>
+ <div class="grid">
+  <div class="stat"><strong id="donorCount">0</strong><small>রক্তদাতা</small></div>
+  <div class="stat"><strong id="requestCount">0</strong><small>রক্তের আবেদন</small></div>
+  <div class="stat"><strong id="teamCount">0</strong><small>টিম লিডার</small></div>
+  <div class="stat"><strong id="orgCount">0</strong><small>সংগঠন</small></div>
  </div>
- <div class="section-head"><h3>আমাদের সেবাসমূহ</h3><span>সব এক জায়গায়</span></div>
- <div class="services">
-  <button class="service" onclick="go('donors')"><i>🩸</i><span>রক্তদাতা</span></button>
-  <button class="service" onclick="go('request')"><i>🚨</i><span>রক্তের আবেদন</span></button>
-  <button class="service" onclick="go('organizations')"><i>🏢</i><span>সংগঠন</span></button>
-  <button class="service" onclick="go('feed')"><i>📰</i><span>নিউজ ফিড</span></button>
-  <button class="service" onclick="go('donation')"><i>❤️</i><span>রক্তদান</span></button>
-  <button class="service" onclick="go('members')"><i>👥</i><span>সদস্য</span></button>
-  <button class="service" onclick="go('notifications')"><i>🔔</i><span>নোটিফিকেশন</span></button>
-  <button class="service" onclick="go('founder')"><i>👑</i><span>প্রতিষ্ঠাতা</span></button>
+
+ <div class="section-title">সেবাসমূহ</div>
+ <div class="grid">
+  <button class="service" onclick="showPage('donors')"><span class="emoji">🩸</span><b>রক্তদাতা খুঁজুন</b><small>গ্রুপ ও এলাকা অনুযায়ী</small></button>
+  <button class="service" onclick="showPage('request')"><span class="emoji">🚨</span><b>জরুরি আবেদন</b><small>রক্তের প্রয়োজন জানান</small></button>
+  <button class="service" onclick="showPage('teams')"><span class="emoji">👥</span><b>আমাদের টিম</b><small>জেলা ও ওয়ার্ড লিডার</small></button>
+  <button class="service" onclick="showPage('organizations')"><span class="emoji">🤝</span><b>সংগঠন</b><small>Partner Organizations</small></button>
+  <button class="service" onclick="showPage('directory')"><span class="emoji">🏥</span><b>হাসপাতাল ও কলেজ</b><small>প্রতিষ্ঠান খুঁজুন</small></button>
+  <button class="service" onclick="showPage('history')"><span class="emoji">📅</span><b>রক্তদানের ইতিহাস</b><small>আপনার Donation History</small></button>
  </div>
- <div class="section-head"><h3>সাম্প্রতিক কার্যক্রম</h3><span>News Feed</span></div>
- <div id="homeFeed"></div>
+
+ <div class="section-title">সাম্প্রতিক রক্তের আবেদন</div>
+ <div id="homeRequests"></div>
 </section>
 
-<section class="page" id="feed">
+<!-- LOGIN -->
+<section id="login" class="page">
  <div class="card">
-  <div class="card-title">✍️ নতুন পোস্ট</div>
-  <textarea id="postText" placeholder="আপনার কথা লিখুন..."></textarea>
-  <button class="form-btn" onclick="addPost()">পোস্ট প্রকাশ করুন</button>
+  <div class="form-title">স্বাগতম Blood Network-এ</div>
+  <p class="muted">আপনার অ্যাকাউন্টে প্রবেশ করুন।</p>
+  <label>মোবাইল নম্বর</label>
+  <input id="loginPhone" placeholder="01XXXXXXXXX">
+  <label>পাসওয়ার্ড</label>
+  <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+  <button class="primary" onclick="demoLogin()">Login</button>
+  <p class="muted" style="text-align:center">নতুন সদস্য? <a href="#" onclick="showPage('register')">Create Account</a></p>
+  <p class="muted">এটি ডেমো লগইন। আসল OTP ও নিরাপদ লগইনের জন্য Firebase লাগবে।</p>
  </div>
- <div class="section-head"><h3>সবার পোস্ট</h3><span>Community Feed</span></div>
- <div id="allFeed"></div>
 </section>
 
-<section class="page" id="donors">
+<!-- REGISTER -->
+<section id="register" class="page">
  <div class="card">
-  <div class="card-title">🩸 রক্তদাতা খুঁজুন</div>
-  <select id="filterGroup">
-   <option value="">সব রক্তের গ্রুপ</option>
+  <div class="form-title">সদস্য নিবন্ধন</div>
+  <form onsubmit="registerMember(event)">
+   <label>পূর্ণ নাম</label><input id="regName" required placeholder="আপনার নাম">
+   <label>মোবাইল নম্বর</label><input id="regPhone" required placeholder="01XXXXXXXXX">
+   <label>রক্তের গ্রুপ</label>
+   <select id="regBlood" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+   </select>
+   <label>বিভাগ</label><input id="regDivision" placeholder="বিভাগ">
+   <label>জেলা</label><input id="regDistrict" required placeholder="জেলা">
+   <label>থানা / উপজেলা</label><input id="regThana" placeholder="থানা / উপজেলা">
+   <label>ওয়ার্ড</label><input id="regWard" placeholder="ওয়ার্ড নম্বর">
+   <label>ঠিকানা</label><textarea id="regAddress" placeholder="ঠিকানা"></textarea>
+   <label>রক্তদানে আপনার আগ্রহ</label>
+   <select id="regInterest">
+    <option value="yes">রক্ত দিতে আগ্রহী</option>
+    <option value="no">বর্তমানে আগ্রহী নই</option>
+   </select>
+   <div class="check"><input type="checkbox" id="publicConsent" required><span>আমার নাম, রক্তের গ্রুপ ও এলাকা সদস্য তালিকায় দেখানোর অনুমতি দিচ্ছি।</span></div>
+   <div class="check"><input type="checkbox" id="phoneConsent"><span>আমার মোবাইল নম্বর অন্য সদস্যদের দেখানোর অনুমতি দিচ্ছি।</span></div>
+   <button class="primary">Submit Registration</button>
+  </form>
+ </div>
+</section>
+
+<!-- DONORS -->
+<section id="donors" class="page">
+ <div class="section-title">🩸 রক্তদাতা খুঁজুন</div>
+ <div class="card">
+  <label>রক্তের গ্রুপ</label>
+  <select id="searchBlood" onchange="renderDonors()">
+   <option value="">সব গ্রুপ</option>
    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
   </select>
-  <input id="filterArea" placeholder="জেলা / উপজেলা / এলাকা">
-  <button class="form-btn" onclick="searchDonors()">রক্তদাতা খুঁজুন</button>
+  <label>জেলা / এলাকা</label>
+  <input id="searchArea" placeholder="জেলার নাম লিখুন" oninput="renderDonors()">
  </div>
- <div class="section-head"><h3>রক্তের গ্রুপ</h3></div>
- <div class="group-grid">
-  <div class="group" onclick="quickGroup('A+')">A+</div><div class="group" onclick="quickGroup('A-')">A-</div>
-  <div class="group" onclick="quickGroup('B+')">B+</div><div class="group" onclick="quickGroup('B-')">B-</div>
-  <div class="group" onclick="quickGroup('AB+')">AB+</div><div class="group" onclick="quickGroup('AB-')">AB-</div>
-  <div class="group" onclick="quickGroup('O+')">O+</div><div class="group" onclick="quickGroup('O-')">O-</div>
- </div>
- <div class="section-head"><h3>রক্তদাতা নিবন্ধন</h3></div>
+ <div class="card"><div id="donorList"></div></div>
+</section>
+
+<!-- REQUEST -->
+<section id="request" class="page">
  <div class="card">
-  <input id="dName" placeholder="পূর্ণ নাম">
-  <select id="dGroup"><option value="">রক্তের গ্রুপ নির্বাচন</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="dArea" placeholder="জেলা, উপজেলা ও এলাকা">
-  <input id="dPhone" type="tel" placeholder="মোবাইল নম্বর (ঐচ্ছিক)">
-  <label><input id="dConsent" type="checkbox" style="width:auto"> সম্মতি দিলে আমার নম্বর অন্য সদস্যদের দেখানো যাবে</label>
-  <button class="form-btn" onclick="registerDonor()">নিবন্ধন করুন</button>
+  <div class="form-title">🚨 জরুরি রক্তের আবেদন</div>
+  <form onsubmit="submitRequest(event)">
+   <label>আবেদনকারীর নাম</label><input id="reqName" required placeholder="আপনার নাম">
+   <label>যোগাযোগের নম্বর</label><input id="reqPhone" required placeholder="01XXXXXXXXX">
+   <label>রোগীর রক্তের গ্রুপ</label>
+   <select id="reqBlood" required>
+    <option value="">নির্বাচন করুন</option>
+    <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+    <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+   </select>
+   <label>কত ব্যাগ প্রয়োজন?</label><input id="reqBags" type="number" min="1" required>
+   <label>হাসপাতালের নাম</label><input id="reqHospital" required placeholder="হাসপাতাল">
+   <label>জেলা / থানা</label><input id="reqArea" required placeholder="এলাকা">
+   <label>রক্ত প্রয়োজনের তারিখ</label><input id="reqDate" type="date" required>
+   <label>অতিরিক্ত তথ্য</label><textarea id="reqDetails" placeholder="প্রয়োজনীয় তথ্য"></textarea>
+   <div class="check"><input type="checkbox" required><span>আমি দেওয়া তথ্যের সঠিকতার দায়িত্ব নিচ্ছি।</span></div>
+   <button class="primary">আবেদন জমা দিন</button>
+  </form>
  </div>
- <div id="donorResults"></div>
 </section>
 
-<section class="page" id="request">
+<!-- TEAMS -->
+<section id="teams" class="page">
+ <div class="section-title">👥 আমাদের টিম</div>
  <div class="card">
-  <div class="card-title">🚨 জরুরি রক্তের আবেদন</div>
-  <div class="notice">রোগীর ব্যক্তিগত তথ্য প্রকাশের আগে সম্মতি নিন। আবেদন যাচাই করে প্রকাশ করুন।</div>
-  <input id="patientName" placeholder="রোগীর নাম (ঐচ্ছিক)">
-  <select id="rGroup"><option value="">প্রয়োজনীয় রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="rHospital" placeholder="হাসপাতালের নাম">
-  <input id="rArea" placeholder="জেলা / এলাকা">
-  <input id="rDate" type="date">
-  <input id="rPhone" type="tel" placeholder="যোগাযোগ নম্বর">
-  <input id="rAmount" placeholder="কত ব্যাগ রক্ত প্রয়োজন?">
-  <textarea id="rDetails" placeholder="অতিরিক্ত তথ্য"></textarea>
-  <button class="form-btn" onclick="submitRequest()">আবেদন জমা দিন</button>
+  <p class="muted">এলাকা অনুযায়ী টিম লিডার খুঁজুন।</p>
+  <input id="teamSearch" placeholder="জেলা / থানা / ওয়ার্ড" oninput="renderTeams()">
+  <div id="teamList"></div>
+  <hr class="divider">
+  <button class="secondary" onclick="openModal('teamModal')">+ টিম লিডার যুক্ত করার আবেদন</button>
  </div>
- <div class="section-head"><h3>সাম্প্রতিক আবেদন</h3></div>
- <div id="requestList"></div>
 </section>
 
-<section class="page" id="donation">
+<!-- ORGANIZATIONS -->
+<section id="organizations" class="page">
+ <div class="section-title">🤝 Partner Organizations</div>
  <div class="card">
-  <div class="card-title">❤️ রক্তদানের অভিজ্ঞতা</div>
-  <input id="donName" placeholder="রক্তদাতার নাম">
-  <select id="donGroup"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="donHospital" placeholder="হাসপাতাল">
-  <input id="donArea" placeholder="জেলা / এলাকা">
-  <input id="donDate" type="date">
-  <textarea id="donStory" placeholder="আপনার অভিজ্ঞতা লিখুন"></textarea>
-  <button class="form-btn" onclick="shareDonation()">অভিজ্ঞতা শেয়ার করুন</button>
+  <div id="orgList"></div>
+  <button class="primary" onclick="openModal('orgModal')">+ সংগঠন যুক্ত করার আবেদন</button>
  </div>
 </section>
 
-<section class="page" id="organizations">
- <div class="section-head"><h3>🏢 সংগঠন ও ইউনিট</h3></div>
+<!-- DIRECTORY -->
+<section id="directory" class="page">
+ <div class="section-title">🏥 College & Hospital Directory</div>
  <div class="card">
-  <div class="card-title">বাংলাদেশভিত্তিক নেটওয়ার্ক</div>
-  <p class="post-text">বিভাগ, জেলা, উপজেলা, থানা, ওয়ার্ড, কলেজ ও বিশ্ববিদ্যালয়ভিত্তিক স্বেচ্ছাসেবী সংগঠন যুক্ত করার ব্যবস্থা।</p>
+  <label>প্রতিষ্ঠানের ধরন</label>
+  <select id="directoryType" onchange="renderDirectory()">
+   <option value="all">সব প্রতিষ্ঠান</option>
+   <option value="hospital">হাসপাতাল</option>
+   <option value="college">কলেজ</option>
+  </select>
+  <input id="directorySearch" placeholder="প্রতিষ্ঠানের নাম বা জেলা" oninput="renderDirectory()">
+  <div id="directoryList"></div>
+  <button class="secondary" onclick="openModal('directoryModal')">+ নতুন প্রতিষ্ঠান যোগ করার আবেদন</button>
+ </div>
+</section>
+
+<!-- HISTORY -->
+<section id="history" class="page">
+ <div class="section-title">📅 Blood Donation History</div>
+ <div class="card">
+  <div id="historySummary"></div>
+  <button class="primary" onclick="openModal('donationModal')">+ রক্তদানের তথ্য যোগ করুন</button>
+  <div class="section-title">দানের রেকর্ড</div>
+  <div id="historyList"></div>
+ </div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page">
+ <div class="section-title">🔔 Notifications</div>
+ <div class="card" id="notificationList"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page">
+ <div class="section-title">আমার প্রোফাইল</div>
+ <div class="card" id="profileInfo"></div>
+ <button class="secondary" onclick="showPage('register')">প্রোফাইল তথ্য পরিবর্তন</button>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page">
+ <div class="section-title">🛡️ Admin Dashboard</div>
+ <div class="grid">
+  <div class="stat"><strong id="adminMembers">0</strong><small>সদস্য</small></div>
+  <div class="stat"><strong id="adminRequests">0</strong><small>আবেদন</small></div>
  </div>
  <div class="card">
-  <div class="card-title">🏫 কলেজ ও বিশ্ববিদ্যালয় ইউনিট</div>
-  <p class="muted">প্রতিটি শিক্ষা প্রতিষ্ঠানের নিজস্ব ইউনিট ও সদস্য তালিকা পরবর্তী পর্যায়ে যুক্ত হবে।</p>
+  <h3>আবেদন ব্যবস্থাপনা</h3>
+  <div id="adminRequestList"></div>
+  <hr class="divider">
+  <h3>নতুন সদস্য</h3>
+  <div id="adminMemberList"></div>
  </div>
+ <p class="muted">ডেমোতে Admin পেজ খোলা আছে। আসল অ্যাপে এটি শুধু অনুমোদিত অ্যাডমিন দেখতে পারবে।</p>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="page">
+ <div class="section-title">⚙️ Settings</div>
  <div class="card">
-  <div class="card-title">🤝 স্বেচ্ছাসেবী টিম</div>
-  <p class="muted">স্থানীয় স্বেচ্ছাসেবী ও টিম পরিচালনার ব্যবস্থা।</p>
+  <h3>অ্যাকাউন্ট সেটিংস</h3>
+  <button class="outline" style="width:100%;margin-bottom:8px" onclick="showPage('profile')">👤 প্রোফাইল</button>
+  <button class="outline" style="width:100%;margin-bottom:8px" onclick="showPage('history')">🩸 রক্তদানের ইতিহাস</button>
+  <hr class="divider">
+  <h3>প্রাইভেসি ও নিরাপত্তা</h3>
+  <p class="muted">ফোন নম্বর ও ঠিকানা প্রকাশের অনুমতি নিবন্ধনের সময় নিয়ন্ত্রণ করা হবে।</p>
+  <hr class="divider">
+  <h3>অ্যাপ কাস্টমাইজেশন</h3>
+  <button class="outline" style="width:100%;margin-bottom:8px" onclick="toggleTheme()">🌙 Dark / Light Mode</button>
+  <label>ভাষা</label>
+  <select><option>বাংলা</option><option>English</option></select>
+  <hr class="divider">
+  <h3>সাহায্য ও সাপোর্ট</h3>
+  <p class="muted">Help Center · অভিযোগ · Privacy Policy · Terms & Conditions</p>
+  <hr class="divider">
+  <button class="outline" style="width:100%" onclick="showPage('founder')">Founder & CEO পরিচিতি</button>
+  <button class="secondary" style="width:100%;margin-top:9px" onclick="showPage('login')">Logout</button>
  </div>
 </section>
 
-<section class="page" id="members">
- <div class="section-head"><h3>👥 সদস্য ডিরেক্টরি</h3></div>
- <div class="notice">সদস্যদের ব্যক্তিগত তথ্য শুধু তাদের অনুমতি ও নির্ধারিত গোপনীয়তা অনুযায়ী দেখানো হবে।</div>
- <div id="memberList"></div>
-</section>
-
-<section class="page" id="notifications">
- <div class="section-head"><h3>🔔 নোটিফিকেশন</h3></div>
- <div class="card empty">এখনো কোনো নতুন নোটিফিকেশন নেই।</div>
-</section>
-
-<section class="page" id="profile">
- <div class="card" style="text-align:center;padding:25px">
-  <div class="avatar" style="margin:auto;width:75px;height:75px;font-size:35px">👤</div>
-  <h3 style="margin-top:12px">আমার প্রোফাইল</h3>
-  <p class="muted">সদস্য প্রোফাইল ও অ্যাকাউন্ট ব্যবস্থা</p>
-  <button class="form-btn" onclick="alert('Firebase লগইন যুক্ত হলে এই ফিচার চালু হবে।')">অ্যাকাউন্ট তৈরি / লগইন</button>
- </div>
- <div class="card"><b>প্রোফাইল সেটিংস</b><p class="muted" style="margin-top:8px">ব্যক্তিগত তথ্য, গোপনীয়তা, রক্তদানের ইতিহাস ও অ্যাকাউন্ট সেটিংস।</p></div>
- <div class="card" onclick="go('founder')"><b>👑 Founder & CEO</b><p class="muted">প্রতিষ্ঠাতার পরিচিতি দেখুন</p></div>
-</section>
-
-<section class="page" id="founder">
- <div class="founder">
-  <div class="founder-icon">👑</div>
-  <div class="founder-label">FOUNDER & CEO</div>
+<!-- FOUNDER -->
+<section id="founder" class="page">
+ <div class="card" style="text-align:center;padding:30px 18px">
+  <div style="font-size:55px">🩸</div>
+  <h2>Blood Network</h2>
+  <p class="tag">Founder & CEO</p>
   <h2>Md. Bulbul Ahmed</h2>
-  <p>Founder & Chief Executive Officer</p>
-  <p style="margin-top:9px">📍 Gazipur, Dhaka, Bangladesh</p>
- </div>
- <div class="card">
-  <div class="card-title">প্রতিষ্ঠাতার পরিচিতি</div>
-  <p class="post-text">Md. Bulbul Ahmed — Blood Network-এর প্রতিষ্ঠাতা ও প্রধান নির্বাহী কর্মকর্তা (Founder & CEO)।</p>
-  <p class="post-text" style="margin-top:10px">মানবিক সহযোগিতা, রক্তদান ও স্বেচ্ছাসেবী কার্যক্রমকে একটি ডিজিটাল প্ল্যাটফর্মে যুক্ত করার লক্ষ্য নিয়ে Blood Network-এর যাত্রা।</p>
- </div>
- <div class="card">
-  <div class="card-title">🎯 আমাদের লক্ষ্য</div>
-  <p class="post-text">বাংলাদেশের প্রতিটি প্রান্তে রক্তদাতা ও রক্তের প্রয়োজন থাকা মানুষকে নিরাপদভাবে সংযুক্ত করা এবং মানবিক কাজে স্বেচ্ছাসেবীদের একত্রিত করা।</p>
- </div>
- <div class="card">
-  <div class="card-title">🌍 অবস্থান</div>
-  <p>Gazipur, Dhaka, Bangladesh</p>
+  <p class="muted">Gazipur, Dhaka, Bangladesh</p>
+  <hr class="divider">
+  <p>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</p>
+  <p class="muted">Founder Profile · Public</p>
  </div>
 </section>
 
-<div class="footer">🩸 Blood Network<br>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।<br>© 2026 Blood Network</div>
-</div>
+</main>
 
-<nav class="bottom">
- <button class="active" data-page="home" onclick="go('home')"><span>⌂</span>হোম</button>
- <button data-page="donors" onclick="go('donors')"><span>🩸</span>রক্তদাতা</button>
- <button data-page="request" onclick="go('request')"><span>＋</span>আবেদন</button>
- <button data-page="organizations" onclick="go('organizations')"><span>♧</span>সংগঠন</button>
- <button data-page="profile" onclick="go('profile')"><span>◉</span>প্রোফাইল</button>
+<nav class="nav">
+ <button class="active" onclick="showPage('home',this)"><span>⌂</span>Home</button>
+ <button onclick="showPage('donors',this)"><span>🩸</span>Donors</button>
+ <button onclick="showPage('request',this)"><span>＋</span>Request</button>
+ <button onclick="showPage('teams',this)"><span>👥</span>Teams</button>
+ <button onclick="showPage('settings',this)"><span>⚙</span>Settings</button>
 </nav>
 </div>
 
-<div class="drawer-overlay" id="overlay" onclick="toggleDrawer()"></div>
-<aside class="drawer" id="drawer">
- <div class="drawer-head"><b>🩸 Blood Network</b><p style="font-size:12px;margin-top:5px">মানবতার ডিজিটাল প্ল্যাটফর্ম</p></div>
- <div class="menu-item" onclick="go('home');toggleDrawer()">🏠 হোম</div>
- <div class="menu-item" onclick="go('feed');toggleDrawer()">📰 নিউজ ফিড</div>
- <div class="menu-item" onclick="go('donors');toggleDrawer()">🩸 রক্তদাতা</div>
- <div class="menu-item" onclick="go('request');toggleDrawer()">🚨 জরুরি আবেদন</div>
- <div class="menu-item" onclick="go('donation');toggleDrawer()">❤️ রক্তদানের অভিজ্ঞতা</div>
- <div class="menu-item" onclick="go('organizations');toggleDrawer()">🏢 সংগঠন</div>
- <div class="menu-item" onclick="go('members');toggleDrawer()">👥 সদস্য</div>
- <div class="menu-item" onclick="go('notifications');toggleDrawer()">🔔 নোটিফিকেশন</div>
- <div class="menu-item" onclick="go('founder');toggleDrawer()">👑 Founder & CEO</div>
- <div class="menu-item" onclick="go('profile');toggleDrawer()">⚙️ প্রোফাইল</div>
-</aside>
+<!-- DONATION MODAL -->
+<div class="modal" id="donationModal">
+ <div class="modal-inner">
+  <div class="modal-head"><b>রক্তদানের তথ্য</b><button class="close" onclick="closeModal('donationModal')">✕</button></div>
+  <label>রক্তদানের তারিখ</label><input id="donationDate" type="date">
+  <label>হাসপাতাল</label><input id="donationHospital" placeholder="হাসপাতালের নাম">
+  <label>এলাকা</label><input id="donationArea" placeholder="এলাকা">
+  <button class="primary" onclick="saveDonation()">তথ্য জমা দিন</button>
+ </div>
+</div>
+
+<div class="modal" id="teamModal">
+ <div class="modal-inner">
+  <div class="modal-head"><b>টিম লিডার আবেদন</b><button class="close" onclick="closeModal('teamModal')">✕</button></div>
+  <label>নাম</label><input id="teamName">
+  <label>রক্তের গ্রুপ</label><select id="teamBlood"><option>A+</option><option>B+</option><option>O+</option><option>AB+</option><option>A-</option><option>B-</option><option>O-</option><option>AB-</option></select>
+  <label>মোবাইল</label><input id="teamPhone">
+  <label>দায়িত্ব</label><select id="teamRole"><option>জেলা টিম লিডার</option><option>মহানগর টিম লিডার</option><option>থানা টিম লিডার</option><option>ওয়ার্ড টিম লিডার</option></select>
+  <label>এলাকা</label><input id="teamArea">
+  <button class="primary" onclick="saveTeam()">আবেদন জমা দিন</button>
+ </div>
+</div>
+
+<div class="modal" id="orgModal">
+ <div class="modal-inner">
+  <div class="modal-head"><b>সংগঠন যুক্ত করার আবেদন</b><button class="close" onclick="closeModal('orgModal')">✕</button></div>
+  <label>সংগঠনের নাম</label><input id="orgName">
+  <label>জেলা</label><input id="orgArea">
+  <label>প্রতিনিধির নাম</label><input id="orgRep">
+  <label>যোগাযোগ নম্বর</label><input id="orgPhone">
+  <button class="primary" onclick="saveOrg()">আবেদন জমা দিন</button>
+ </div>
+</div>
+
+<div class="modal" id="directoryModal">
+ <div class="modal-inner">
+  <div class="modal-head"><b>প্রতিষ্ঠান যুক্ত করার আবেদন</b><button class="close" onclick="closeModal('directoryModal')">✕</button></div>
+  <label>প্রতিষ্ঠানের ধরন</label><select id="newDirType"><option value="hospital">হাসপাতাল</option><option value="college">কলেজ</option></select>
+  <label>প্রতিষ্ঠানের নাম</label><input id="newDirName">
+  <label>জেলা</label><input id="newDirArea">
+  <button class="primary" onclick="saveDirectory()">আবেদন জমা দিন</button>
+ </div>
+</div>
 
 <script>
-const $=id=>document.getElementById(id);
-const get=k=>JSON.parse(localStorage.getItem('bn_'+k)||'[]');
-const save=(k,v)=>localStorage.setItem('bn_'+k,JSON.stringify(v));
-function go(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
- if($(id))$(id).classList.add('active');
- document.querySelectorAll('.bottom button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- window.scrollTo(0,0);render();
+const getData=(key,def=[])=>{
+ try{return JSON.parse(localStorage.getItem(key))||def}catch(e){return def}
+};
+const setData=(key,val)=>localStorage.setItem(key,JSON.stringify(val));
+
+let members=getData("bn_members");
+let requests=getData("bn_requests");
+let donations=getData("bn_donations");
+let teams=getData("bn_teams");
+let orgs=getData("bn_orgs");
+let directory=getData("bn_directory");
+let notifications=getData("bn_notifications");
+let current=getData("bn_current",null);
+
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ const page=document.getElementById(id);
+ if(page)page.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ refresh();
+ window.scrollTo(0,0);
 }
-function toggleDrawer(){
- $('drawer').classList.toggle('show');$('overlay').classList.toggle('show');
+function openModal(id){document.getElementById(id).classList.add("show")}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function dateText(d){return new Date(d+"T00:00:00").toLocaleDateString("bn-BD",{day:"numeric",month:"long",year:"numeric"})}
+function daysSince(d){
+ const start=new Date(d+"T00:00:00");
+ return Math.max(0,Math.floor((new Date()-start)/86400000));
+}
+function demoLogin(){
+ const phone=document.getElementById("loginPhone").value.trim();
+ if(!phone){alert("মোবাইল নম্বর লিখুন");return}
+ const found=members.find(m=>m.phone===phone);
+ if(found){current=found;setData("bn_current",current);alert("ডেমো লগইন সফল");showPage("home")}
+ else{alert("এই নম্বরে সদস্য পাওয়া যায়নি। আগে নিবন্ধন করুন।")}
+}
+function registerMember(e){
+ e.preventDefault();
+ const m={
+  id:Date.now(),name:regName.value.trim(),phone:regPhone.value.trim(),
+  blood:regBlood.value,district:regDistrict.value.trim(),
+  division:regDivision.value,thana:regThana.value,ward:regWard.value,
+  address:regAddress.value,interest:regInterest.value,
+  public:true,phonePublic:phoneConsent.checked
+ };
+ if(members.some(x=>x.phone===m.phone)){alert("এই নম্বরে সদস্য আছে");return}
+ members.push(m);setData("bn_members",members);
+ current=m;setData("bn_current",current);
+ alert("নিবন্ধন সম্পন্ন হয়েছে");
+ e.target.reset();showPage("home");
+}
+function submitRequest(e){
+ e.preventDefault();
+ const r={
+  id:Date.now(),name:reqName.value,phone:reqPhone.value,
+  blood:reqBlood.value,bags:reqBags.value,hospital:reqHospital.value,
+  area:reqArea.value,date:reqDate.value,details:reqDetails.value,
+  status:"Pending",created:new Date().toISOString()
+ };
+ requests.unshift(r);setData("bn_requests",requests);
+ const matched=members.filter(m=>m.interest==="yes"&&m.blood===r.blood);
+ notifications.unshift({
+  id:Date.now(),title:"নতুন রক্তের আবেদন",
+  message:r.blood+" রক্ত প্রয়োজন · "+r.area,
+  count:matched.length
+ });
+ setData("bn_notifications",notifications);
+ alert("আবেদন জমা হয়েছে। মিল পাওয়া সদস্য: "+matched.length+" জন।");
+ e.target.reset();showPage("notifications");
+}
+function renderDonors(){
+ const blood=document.getElementById("searchBlood")?.value||"";
+ const area=(document.getElementById("searchArea")?.value||"").toLowerCase();
+ const list=members.filter(m=>m.interest==="yes"&&(!blood||m.blood===blood)&&
+ (!area||[m.district,m.thana,m.ward].join(" ").toLowerCase().includes(area)));
+ donorList.innerHTML=list.length?list.map(m=>`
+ <div class="person">
+  <div class="avatar">${esc(m.blood)}</div>
+  <div class="person-info"><b>${esc(m.name)}</b>
+  <small>${esc(m.blood)} · ${esc(m.district)}</small>
+  <small>${esc(m.thana||"")}</small></div>
+  ${m.phonePublic?`<a class="secondary" href="tel:${esc(m.phone)}">কল</a>`:"<span class='muted'>নম্বর গোপন</span>"}
+ </div>`).join(""):"<div class='empty'>কোনো রক্তদাতা পাওয়া যায়নি।</div>";
+}
+function renderRequests(){
+ const html=requests.slice(0,6).map(r=>`
+ <div class="person">
+  <div class="blood">${esc(r.blood)}</div>
+  <div class="person-info"><b>${esc(r.blood)} রক্ত প্রয়োজন · ${esc(r.bags)} ব্যাগ</b>
+  <small>${esc(r.hospital)} · ${esc(r.area)}</small>
+  <small>তারিখ: ${esc(r.date)}</small></div>
+  <span class="tag">${esc(r.status)}</span>
+ </div>`).join("");
+ homeRequests.innerHTML=html||"<div class='empty'>এখনো কোনো আবেদন নেই।</div>";
+}
+function renderTeams(){
+ const q=(teamSearch?.value||"").toLowerCase();
+ const list=teams.filter(t=>[t.name,t.area,t.role].join(" ").toLowerCase().includes(q));
+ teamList.innerHTML=list.length?list.map(t=>`
+ <div class="person"><div class="avatar">👤</div>
+ <div class="person-info"><b>${esc(t.name)}</b>
+ <small>${esc(t.role)} · ${esc(t.area)}</small>
+ <small>${esc(t.blood)} · যাচাই অপেক্ষমাণ</small></div></div>`).join(""):"<div class='empty'>এখনো কোনো টিম লিডার যুক্ত হয়নি।</div>";
+}
+function saveTeam(){
+ const t={name:teamName.value,blood:teamBlood.value,phone:teamPhone.value,role:teamRole.value,area:teamArea.value};
+ if(!t.name||!t.area){alert("নাম ও এলাকা লিখুন");return}
+ teams.push(t);setData("bn_teams",teams);closeModal("teamModal");refresh();
+ alert("আবেদন জমা হয়েছে। অ্যাডমিন যাচাই করবে।");
+}
+function saveOrg(){
+ const o={name:orgName.value,area:orgArea.value,rep:orgRep.value,phone:orgPhone.value};
+ if(!o.name){alert("সংগঠনের নাম লিখুন");return}
+ orgs.push(o);setData("bn_orgs",orgs);closeModal("orgModal");refresh();
+ alert("সংগঠনের আবেদন জমা হয়েছে।");
+}
+function renderOrganizations(){
+ orgList.innerHTML=orgs.length?orgs.map(o=>`
+ <div class="person"><div class="avatar">🤝</div>
+ <div class="person-info"><b>${esc(o.name)}</b>
+ <small>${esc(o.area)} · যাচাই অপেক্ষমাণ</small></div></div>`).join(""):"<div class='empty'>এখনো কোনো সংগঠন যুক্ত হয়নি।</div>";
+}
+function saveDirectory(){
+ const d={type:newDirType.value,name:newDirName.value,area:newDirArea.value};
+ if(!d.name){alert("প্রতিষ্ঠানের নাম লিখুন");return}
+ directory.push(d);setData("bn_directory",directory);
+ closeModal("directoryModal");refresh();alert("প্রতিষ্ঠানের আবেদন জমা হয়েছে।");
+}
+function renderDirectory(){
+ const type=directoryType?.value||"all";
+ const q=(directorySearch?.value||"").toLowerCase();
+ const list=directory.filter(d=>(type==="all"||d.type===type)&&
+ (d.name+" "+d.area).toLowerCase().includes(q));
+ directoryList.innerHTML=list.length?list.map(d=>`
+ <div class="person"><div class="avatar">${d.type==="hospital"?"🏥":"🏫"}</div>
+ <div class="person-info"><b>${esc(d.name)}</b><small>${esc(d.area)} · যাচাই অপেক্ষমাণ</small></div></div>`).join(""):"<div class='empty'>তালিকায় প্রতিষ্ঠান নেই। নতুন নাম যুক্ত করার আবেদন করতে পারো।</div>";
+}
+function saveDonation(){
+ if(!donationDate.value){alert("তারিখ নির্বাচন করুন");return}
+ donations.push({date:donationDate.value,hospital:donationHospital.value,area:donationArea.value,verified:false});
+ setData("bn_donations",donations);closeModal("donationModal");refresh();
+ alert("রক্তদানের তথ্য জমা হয়েছে। যাচাইয়ের পর ইতিহাসে নিশ্চিত রেকর্ড হিসেবে দেখানো হবে।");
+}
+function renderHistory(){
+ const sorted=[...donations].sort((a,b)=>b.date.localeCompare(a.date));
+ const last=sorted[0];
+ historySummary.innerHTML=last?`
+ <div class="notice"><div class="muted">সর্বশেষ রক্তদানের পর</div>
+ <strong style="font-size:32px;color:var(--red)">${daysSince(last.date)} দিন</strong>
+ <div>${dateText(last.date)}</div>
+ <small class="muted">${esc(last.hospital||"হাসপাতাল উল্লেখ নেই")}</small></div>
+ <p>মোট রক্তদানের রেকর্ড: <b>${donations.length} বার</b></p>`
+ :"<div class='empty'>এখনো রক্তদানের তথ্য যোগ করা হয়নি।</div>";
+ historyList.innerHTML=sorted.map(d=>`
+ <div class="person"><div class="avatar">🩸</div>
+ <div class="person-info"><b>${dateText(d.date)}</b>
+ <small>${esc(d.hospital||"হাসপাতাল উল্লেখ নেই")} · ${esc(d.area||"")}</small>
+ <small>${d.verified?"যাচাইকৃত":"যাচাই অপেক্ষমাণ"}</small></div></div>`).join("");
+}
+function renderNotifications(){
+ notificationList.innerHTML=notifications.length?notifications.map(n=>`
+ <div class="person"><div class="avatar">🔔</div>
+ <div class="person-info"><b>${esc(n.title)}</b>
+ <small>${esc(n.message)}</small>
+ <small>ম্যাচ হওয়া সদস্য: ${n.count}</small></div></div>`).join(""):"<div class='empty'>নতুন নোটিফিকেশন নেই।</div>";
+}
+function renderProfile(){
+ profileInfo.innerHTML=current?`
+ <div class="avatar">${esc(current.blood)}</div>
+ <h2>${esc(current.name)}</h2><p>${esc(current.blood)} · ${esc(current.district)}</p>
+ <p class="muted">${esc(current.thana||"")}</p>
+ <p>${current.interest==="yes"?"রক্ত দিতে আগ্রহী":"বর্তমানে আগ্রহী নন"}</p>`
+ :"<div class='empty'>প্রোফাইল দেখতে আগে নিবন্ধন করুন।</div>";
+}
+function renderAdmin(){
+ adminMembers.textContent=members.length;adminRequests.textContent=requests.length;
+ adminRequestList.innerHTML=requests.map(r=>`
+ <div class="person"><div class="person-info"><b>${esc(r.blood)} · ${esc(r.area)}</b>
+ <small>${esc(r.hospital)} · ${esc(r.status)}</small></div>
+ <button class="secondary" onclick="completeRequest(${r.id})">সম্পন্ন</button></div>`).join("")||"আবেদন নেই";
+ adminMemberList.innerHTML=members.map(m=>`
+ <div class="person"><div class="person-info"><b>${esc(m.name)}</b>
+ <small>${esc(m.blood)} · ${esc(m.district)}</small></div></div>`).join("");
+}
+function completeRequest(id){
+ requests=requests.map(r=>r.id===id?{...r,status:"সম্পন্ন"}:r);
+ setData("bn_requests",requests);refresh();
 }
 function toggleTheme(){
- document.body.classList.toggle('dark');
- localStorage.setItem('bn_theme',document.body.classList.contains('dark')?'dark':'light');
+ const dark=document.body.dataset.theme!=="dark";
+ document.body.dataset.theme=dark?"dark":"light";
+ document.body.style.background=dark?"#171923":"var(--bg)";
+ document.body.style.color=dark?"#f5f5f5":"var(--text)";
+ document.querySelectorAll(".card,.service,.nav,.modal-inner,.stat").forEach(x=>{
+  x.style.background=dark?"#252938":"";
+  x.style.color=dark?"#fff":"";
+ });
 }
-if(localStorage.getItem('bn_theme')==='dark')document.body.classList.add('dark');
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function addPost(){
- let text=$('postText').value.trim();if(!text)return alert('পোস্ট লিখুন');
- let a=get('posts');a.unshift({text,date:new Date().toLocaleString('bn-BD'),likes:0});
- save('posts',a);$('postText').value='';render();go('feed');
+function refresh(){
+ donorCount.textContent=members.filter(m=>m.interest==="yes").length;
+ requestCount.textContent=requests.length;
+ teamCount.textContent=teams.length;
+ orgCount.textContent=orgs.length;
+ renderRequests();renderDonors();renderTeams();
+ renderOrganizations();renderDirectory();renderHistory();
+ renderNotifications();renderProfile();renderAdmin();
 }
-function likePost(i){
- let a=get('posts');a[i].likes=(a[i].likes||0)+1;save('posts',a);render();
-}
-function postHTML(a){
- if(!a.length)return '<div class="card empty">এখনো কোনো পোস্ট নেই।</div>';
- return a.map((p,i)=>`<div class="card"><div class="post-top"><div class="avatar">🩸</div><div><b>Blood Network সদস্য</b><div class="muted">${esc(p.date)}</div></div></div><p class="post-text">${esc(p.text)}</p><div class="post-actions"><button onclick="likePost(${i})">❤️ ${p.likes||0} লাইক</button><button onclick="sharePost(${i})">↗ শেয়ার</button></div></div>`).join('');
-}
-function sharePost(i){
- let p=get('posts')[i];let text=p.text;
- if(navigator.share)navigator.share({title:'Blood Network',text});
- else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>alert('পোস্ট কপি হয়েছে'));
- else alert(text);
-}
-function registerDonor(){
- let name=$('dName').value.trim(),group=$('dGroup').value,area=$('dArea').value.trim(),phone=$('dPhone').value.trim();
- if(!name||!group||!area)return alert('নাম, রক্তের গ্রুপ ও এলাকা পূরণ করুন');
- if(phone&&!/^[0-9+ -]{8,16}$/.test(phone))return alert('সঠিক মোবাইল নম্বর দিন');
- let donors=get('donors');
- donors.push({name,group,area,phone:$('dConsent').checked?phone:'',date:new Date().toLocaleDateString('bn-BD')});
- save('donors',donors);alert('ডেমোতে নিবন্ধন সংরক্ষিত হয়েছে');
- ['dName','dGroup','dArea','dPhone'].forEach(id=>$(id).value='');$('dConsent').checked=false;render();searchDonors();
-}
-function quickGroup(g){$('filterGroup').value=g;searchDonors()}
-function searchDonors(){
- let g=$('filterGroup').value,area=$('filterArea').value.toLowerCase();
- let list=get('donors').filter(d=>(!g||d.group===g)&&(!area||d.area.toLowerCase().includes(area)));
- $('donorResults').innerHTML=list.length?list.map(d=>`<div class="card"><div class="donor"><div class="blood">${esc(d.group)}</div><div class="donor-info"><b>${esc(d.name)}</b><p>📍 ${esc(d.area)}</p></div><span class="badge">ডেমো</span></div>${d.phone?`<p style="margin-top:10px"><a href="tel:${esc(d.phone)}" style="color:var(--red)">☎ যোগাযোগ করুন</a></p>`:'<p class="muted" style="margin-top:8px">যোগাযোগ নম্বর প্রকাশ করা হয়নি</p>'}</div>`).join(''):'<div class="card empty">কোনো রক্তদাতা পাওয়া যায়নি</div>';
-}
-function submitRequest(){
- let group=$('rGroup').value,hos=$('rHospital').value.trim(),area=$('rArea').value.trim(),phone=$('rPhone').value.trim();
- if(!group||!hos||!area||!phone)return alert('রক্তের গ্রুপ, হাসপাতাল, এলাকা ও নম্বর দিন');
- if(!/^[0-9+ -]{8,16}$/.test(phone))return alert('সঠিক যোগাযোগ নম্বর দিন');
- let a=get('requests');a.unshift({group,hos,area,phone,patient:$('patientName').value,amount:$('rAmount').value,date:$('rDate').value,details:$('rDetails').value});
- save('requests',a);alert('ডেমো আবেদন সংরক্ষিত হয়েছে');
- ['patientName','rGroup','rHospital','rArea','rPhone','rAmount','rDate','rDetails'].forEach(id=>$(id).value='');render();
-}
-function shareDonation(){
- let name=$('donName').value.trim(),group=$('donGroup').value,hos=$('donHospital').value.trim(),area=$('donArea').value.trim();
- if(!name||!group||!hos||!area)return alert('প্রয়োজনীয় তথ্য পূরণ করুন');
- let a=get('posts');a.unshift({text:`❤️ ${name} (${group}) রক্তদান করেছেন। হাসপাতাল: ${hos}। স্থান: ${area}। ${$('donStory').value}`,date:$('donDate').value||new Date().toLocaleDateString('bn-BD'),likes:0});
- save('posts',a);alert('ডেমোতে অভিজ্ঞতা প্রকাশ হয়েছে');render();go('feed');
-}
-function render(){
- let p=get('posts'),d=get('donors'),r=get('requests');
- $('memberStat').textContent=d.length.toLocaleString('bn-BD');
- $('donorStat').textContent=d.length.toLocaleString('bn-BD');
- $('requestStat').textContent=r.length.toLocaleString('bn-BD');
- $('homeFeed').innerHTML=postHTML(p.slice(0,3));
- $('allFeed').innerHTML=postHTML(p);
- $('requestList').innerHTML=r.length?r.map(x=>`<div class="card"><b style="color:var(--red)">🚨 ${esc(x.group)} রক্ত প্রয়োজন</b><p style="margin-top:8px">🏥 ${esc(x.hos)}</p><p>📍 ${esc(x.area)}</p><p>🩸 ${esc(x.amount||'পরিমাণ উল্লেখ নেই')}</p><p class="muted">${esc(x.date)}</p><a href="tel:${esc(x.phone)}" style="color:var(--red)">☎ যোগাযোগ করুন</a></div>`).join(''):'<div class="card empty">এখনো কোনো আবেদন নেই</div>';
- $('memberList').innerHTML=d.length?d.map(x=>`<div class="card"><b>${esc(x.name)}</b><p class="muted">${esc(x.group)} · ${esc(x.area)}</p></div>`).join(''):'<div class="card empty">এখনো কোনো সদস্য নেই</div>';
-}
-render();
+refresh();
 </script>
 </body>
-    </html>
+   </html>
