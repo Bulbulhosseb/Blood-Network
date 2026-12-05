@@ -1,179 +1,438 @@
 <!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#c91d32">
-<title>Blood Network</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#f4f5f7;color:#222;font-family:Arial,"Noto Sans Bengali",sans-serif}
-header{background:#c91d32;color:white;padding:17px 16px;position:sticky;top:0;z-index:5}
-.brand{font-size:23px;font-weight:bold}
-.tag{font-size:12px;margin-top:5px}
-nav{display:flex;overflow:auto;background:white;border-bottom:1px solid #ddd;position:sticky;top:67px;z-index:4}
-nav button{border:0;background:white;padding:14px 17px;white-space:nowrap;color:#555;font-size:14px}
-nav button.active{color:#c91d32;border-bottom:3px solid #c91d32;font-weight:bold}
-main{max-width:680px;margin:auto;padding:14px}
-.card{background:white;border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
-h3{margin:0 0 12px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:6px 0;font:inherit;background:white}
-textarea{min-height:85px;resize:vertical}
-.btn{background:#c91d32;color:white;border:0;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:bold;cursor:pointer}
-.btn2{background:#fff0f2;color:#c91d32;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
-.hero{background:linear-gradient(130deg,#c91d32,#ed5365);color:white;border-radius:15px;padding:22px;margin-bottom:14px}
-.hero h2{margin:0 0 8px;font-size:23px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
-.stat{background:white;padding:14px 5px;border-radius:11px;text-align:center}
-.stat b{display:block;color:#c91d32;font-size:21px}
-.stat span{font-size:12px;color:#666}
-.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.avatar{width:40px;height:40px;background:#ffe5e8;border-radius:50%;display:grid;place-items:center;font-size:21px}
-.muted{color:#888;font-size:12px}
-.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
-.actions button{background:#f5f5f5;border:0;padding:9px 12px;border-radius:8px;color:#555}
-.page{display:none}.page.active{display:block}
-.red{color:#c91d32;font-weight:bold}
-footer{text-align:center;color:#999;font-size:12px;padding:25px}
-.empty{text-align:center;color:#888;padding:25px}
-</style>
-</head>
-<body>
-<header>
- <div class="brand">🩸 Blood Network</div>
- <div class="tag">এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</div>
-</header>
-<nav>
- <button class="active" onclick="showPage('home',this)">🏠 হোম</button>
- <button onclick="showPage('donors',this)">🩸 রক্তদাতা</button>
- <button onclick="showPage('request',this)">🚨 রক্তের আবেদন</button>
- <button onclick="showPage('post',this)">✍️ পোস্ট</button>
- <button onclick="showPage('profile',this)">👤 প্রোফাইল</button>
-</nav>
-<main>
-<section id="home" class="page active">
- <div class="hero">
-  <h2>মানবতার বন্ধনে যুক্ত হও</h2>
-  <p>রক্তদাতা খুঁজুন, রক্তদানে এগিয়ে আসুন।</p>
-  <button class="btn" style="background:white;color:#c91d32" onclick="showPage('request')">জরুরি রক্ত প্রয়োজন?</button>
- </div>
- <div class="stats">
-  <div class="stat"><b id="donorCount">0</b><span>রক্তদাতা</span></div>
-  <div class="stat"><b id="requestCount">0</b><span>আবেদন</span></div>
-  <div class="stat"><b id="postCount">0</b><span>পোস্ট</span></div>
- </div>
- <div class="card"><h3>📰 সাম্প্রতিক পোস্ট</h3><div id="feed"></div></div>
-</section>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blood Network - ব্লাড নেটওয়ার্ক</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #b71c1c;
+      --primary-light: #d32f2f;
+      --primary-soft: #ffebee;
+      --border-color: #e2e8f0;
+      --shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+      --hero-gradient: linear-gradient(135deg, #c62828 0%, #9b111e 100%);
+    }
 
-<section id="donors" class="page">
- <div class="card">
-  <h3>🩸 রক্তদাতা খুঁজুন</h3>
-  <select id="searchGroup"><option value="">সব রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="searchDistrict" placeholder="জেলা বা এলাকার নাম">
-  <button class="btn" onclick="searchDonors()">খুঁজুন</button>
- </div>
- <div id="donorResults"></div>
- <div class="card"><h3>আপনার তথ্য দিয়ে রক্তদাতা হিসেবে যুক্ত হন</h3>
- <input id="dname" placeholder="আপনার নাম">
- <select id="dgroup"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
- <input id="darea" placeholder="জেলা ও এলাকা">
- <input id="dphone" placeholder="মোবাইল নম্বর (ঐচ্ছিক)">
- <label><input type="checkbox" id="dconsent" style="width:auto"> আমার নম্বর অন্য সদস্যদের দেখাতে সম্মতি দিচ্ছি</label><br><br>
- <button class="btn" onclick="addDonor()">নিবন্ধন করুন</button>
- </div>
-</section>
+    body.dark {
+      --bg-body: #0f172a;
+      --bg-card: #1e293b;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #ef4444;
+      --primary-light: #f87171;
+      --primary-soft: rgba(239, 68, 68, 0.15);
+      --border-color: #334155;
+      --shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      --hero-gradient: linear-gradient(135deg, #991b1b 0%, #450a0a 100%);
+    }
 
-<section id="request" class="page">
- <div class="card">
-  <h3>🚨 জরুরি রক্তের আবেদন</h3>
-  <input id="patient" placeholder="রোগীর নাম (ঐচ্ছিক)">
-  <select id="rgroup"><option value="">প্রয়োজনীয় রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="hospital" placeholder="হাসপাতালের নাম">
-  <input id="rarea" placeholder="জেলা / এলাকা">
-  <input id="rdate" type="date">
-  <input id="rphone" placeholder="যোগাযোগ নম্বর">
-  <textarea id="details" placeholder="রক্তের পরিমাণ ও অন্যান্য তথ্য"></textarea>
-  <button class="btn" onclick="addRequest()">আবেদন প্রকাশ করুন</button>
- </div>
- <div id="requests"></div>
-</section>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+    }
 
-<section id="post" class="page">
- <div class="card">
-  <h3>✍️ নতুন পোস্ট লিখুন</h3>
-  <textarea id="postText" placeholder="আপনার মনের কথা লিখুন..."></textarea>
-  <button class="btn" onclick="addPost()">পোস্ট করুন</button>
- </div>
- <div class="card"><h3>❤️ রক্তদানের অভিজ্ঞতা শেয়ার করুন</h3>
-  <input id="donorName" placeholder="দাতার নাম">
-  <select id="donationGroup"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
-  <input id="donationHospital" placeholder="হাসপাতালের নাম">
-  <input id="donationArea" placeholder="স্থান / জেলা">
-  <input id="donationDate" type="date">
-  <textarea id="donationStory" placeholder="অভিজ্ঞতা লিখুন"></textarea>
-  <button class="btn" onclick="addDonation()">অভিজ্ঞতা শেয়ার করুন</button>
- </div>
-</section>
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      transition: background 0.3s, color 0.3s;
+      display: flex;
+      justify-content: center;
+    }
 
-<section id="profile" class="page">
- <div class="card">
-  <h3>👤 আমার প্রোফাইল</h3>
-  <p><b>Blood Network</b></p>
-  <p>একটি মানবিক রক্তদাতা ও স্বেচ্ছাসেবী নেটওয়ার্ক।</p>
-  <p class="muted">প্রোফাইল ও সদস্য নিবন্ধনের পূর্ণ ব্যবস্থা পরবর্তী সংস্করণে যুক্ত হবে।</p>
- </div>
- <div class="card"><h3>আমাদের লক্ষ্য</h3><p>বাংলাদেশের প্রতিটি প্রান্তে জরুরি সময়ে রক্তদাতা খুঁজে পাওয়া সহজ করা এবং স্বেচ্ছাসেবীদের এক প্ল্যাটফর্মে যুক্ত করা।</p></div>
-</section>
-</main>
-<footer>🩸 Blood Network · মানবতার পাশে, সবসময়</footer>
-<script>
-const get=(k)=>JSON.parse(localStorage.getItem(k)||"[]");
-const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
- if(btn)btn.classList.add('active');
- render();
-}
-function addPost(){
- let t=document.getElementById('postText').value.trim();
- if(!t)return alert('পোস্ট লিখুন');
- let p=get('posts');p.unshift({text:t,date:new Date().toLocaleString('bn-BD'),likes:0});
- save('posts',p);document.getElementById('postText').value='';render();showPage('home');
-}
-function addDonor(){
- let name=dname.value.trim(),group=dgroup.value,area=darea.value.trim(),phone=dphone.value.trim();
- if(!name||!group||!area)return alert('নাম, রক্তের গ্রুপ ও এলাকা লিখুন');
- if(phone&&!/^[0-9+ -]{8,16}$/.test(phone))return alert('সঠিক মোবাইল নম্বর দিন');
- if(phone&&!dconsent.checked)phone='';
- let a=get('donors');a.push({name,group,area,phone});save('donors',a);
- alert('এই ডেমো ডিভাইসে তথ্য সংরক্ষিত হয়েছে');dname.value=dgroup.value=darea.value=dphone.value='';render();
-}
-function searchDonors(){
- let g=searchGroup.value,a=searchDistrict.value.toLowerCase();
- let list=get('donors').filter(x=>(!g||x.group===g)&&(!a||x.area.toLowerCase().includes(a)));
- donorResults.innerHTML=list.length?list.map(x=>`<div class="card"><b>${esc(x.name)}</b><p class="red">${esc(x.group)}</p><p>${esc(x.area)}</p>${x.phone?`<a href="tel:${esc(x.phone)}">কল করুন</a>`:'<span class="muted">নম্বর প্রকাশ করা হয়নি</span>'}</div>`).join(''):'<div class="empty">কোনো রক্তদাতা পাওয়া যায়নি</div>';
-}
-function addRequest(){
- let group=rgroup.value,hos=hospital.value.trim(),area=rarea.value.trim(),phone=rphone.value.trim();
- if(!group||!hos||!area||!phone)return alert('রক্তের গ্রুপ, হাসপাতাল, এলাকা ও যোগাযোগ নম্বর দিন');
- let a=get('requests');a.unshift({patient:patient.value,group,hospital:hos,area,phone,date:rdate.value,details:details.value});
- save('requests',a);alert('ডেমো আবেদন সংরক্ষিত হয়েছে');render();showPage('home');
-}
-function addDonation(){
- let name=donorName.value.trim(),group=donationGroup.value,hos=donationHospital.value.trim(),area=donationArea.value.trim();
- if(!name||!group||!hos||!area)return alert('প্রয়োজনীয় তথ্য পূরণ করুন');
- let p=get('posts');p.unshift({text:`❤️ ${name} (${group}) রক্তদান করেছেন। হাসপাতাল: ${hos}। স্থান: ${area}। ${donationStory.value}`,date:donationDate.value||new Date().toLocaleDateString('bn-BD'),likes:0});
- save('posts',p);render();showPage('home');
-}
-function like(i){let p=get('posts');p[i].likes++;save('posts',p);render()}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function render(){
- let p=get('posts'),d=get('donors'),r=get('requests');
- donorCount.textContent=d.length;requestCount.textContent=r.length;postCount.textContent=p.length;
- feed.innerHTML=p.length?p.map((x,i)=>`<div class="card"><div class="post-head"><div class="avatar">🩸</div><div><b>Blood Network সদস্য</b><div class="muted">${esc(x.date)}</div></div></div><p>${esc(x.text)}</p><div class="actions"><button onclick="like(${i})">❤️ ${x.likes||0} লাইক</button></div></div>`).join(''):'<div class="empty">এখনো কোনো পোস্ট নেই</div>';
- requests.innerHTML=r.map(x=>`<div class="card"><b class="red">জরুরি রক্ত প্রয়োজন · ${esc(x.group)}</b><p>হাসপাতাল: ${esc(x.hospital)}</p><p>এলাকা: ${esc(x.area)}</p><p>${esc(x.details)}</p><a href="tel:${esc(x.phone)}">যোগাযোগ করুন</a></div>`).join('');
-}
-render();
-    </script>
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      background: var(--bg-body);
+      padding-bottom: 30px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Slide-out Drawer Menu */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 998;
+      display: none;
+    }
+
+    .drawer-overlay.active {
+      display: block;
+    }
+
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      left: -280px;
+      width: 270px;
+      height: 100vh;
+      background: var(--bg-card);
+      z-index: 999;
+      transition: left 0.3s ease;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .side-drawer.active {
+      left: 0;
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .drawer-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+    }
+
+    .drawer-menu-item {
+      padding: 12px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      transition: 0.2s;
+    }
+
+    .drawer-menu-item:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Top Hero Section */
+    .hero-section {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      padding: 18px 18px 26px;
+      border-bottom-left-radius: 26px;
+      border-bottom-right-radius: 26px;
+      box-shadow: 0 6px 20px rgba(183, 28, 28, 0.25);
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .app-icon-box {
+      width: 42px;
+      height: 42px;
+      background: #ffffff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .brand-title h1 {
+      font-family: 'Poppins', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-title span {
+      font-size: 12px;
+      opacity: 0.9;
+      letter-spacing: 0.5px;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .theme-btn {
+      background: rgba(255, 255, 255, 0.18);
+      border: none;
+      color: #fff;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .profile-btn {
+      background: #ffffff;
+      color: #b71c1c;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .hero-tagline {
+      font-size: 13.5px;
+      line-height: 1.5;
+      opacity: 0.95;
+      margin-bottom: 16px;
+    }
+
+    .urgent-card {
+      background: #ffffff;
+      color: #1e293b;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+    }
+
+    body.dark .urgent-card {
+      background: #1e293b;
+      color: #f1f5f9;
+    }
+
+    .urgent-card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .urgent-card p {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .urgent-btn {
+      background: #b71c1c;
+      color: #ffffff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s;
+    }
+
+    .urgent-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* Main Content Body */
+    .main-body {
+      padding: 16px;
+    }
+
+    /* Search Box */
+    .search-box {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 8px 10px 8px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      margin-bottom: 16px;
+    }
+
+    .search-box input {
+      border: none;
+      outline: none;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 14px;
+      width: 100%;
+      padding-right: 8px;
+    }
+
+    .search-btn {
+      background: #b71c1c;
+      color: #ffffff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Stats Row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px 10px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      text-align: left;
+      padding-left: 14px;
+    }
+
+    .stat-card h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+
+    .stat-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Services Section */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .section-header span {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 14px 6px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+    }
+
+    .service-icon {
+      font-size: 26px;
+      margin-bottom: 8px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .blood-badge {
+      background: #d32f2f;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-badge {
+      background: #607d8b;
+      color: #fff;
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .service-card span {
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--text-main);
+    }
+
+    /* Modal System */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
