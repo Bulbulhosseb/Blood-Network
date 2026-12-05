@@ -1,1 +1,179 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c91d32">
+<title>Blood Network</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5f7;color:#222;font-family:Arial,"Noto Sans Bengali",sans-serif}
+header{background:#c91d32;color:white;padding:17px 16px;position:sticky;top:0;z-index:5}
+.brand{font-size:23px;font-weight:bold}
+.tag{font-size:12px;margin-top:5px}
+nav{display:flex;overflow:auto;background:white;border-bottom:1px solid #ddd;position:sticky;top:67px;z-index:4}
+nav button{border:0;background:white;padding:14px 17px;white-space:nowrap;color:#555;font-size:14px}
+nav button.active{color:#c91d32;border-bottom:3px solid #c91d32;font-weight:bold}
+main{max-width:680px;margin:auto;padding:14px}
+.card{background:white;border-radius:13px;padding:15px;margin-bottom:13px;box-shadow:0 2px 8px #0000000b}
+h3{margin:0 0 12px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:9px;margin:6px 0;font:inherit;background:white}
+textarea{min-height:85px;resize:vertical}
+.btn{background:#c91d32;color:white;border:0;border-radius:9px;padding:12px 16px;font-size:14px;font-weight:bold;cursor:pointer}
+.btn2{background:#fff0f2;color:#c91d32;border:0;border-radius:9px;padding:10px 13px;cursor:pointer}
+.hero{background:linear-gradient(130deg,#c91d32,#ed5365);color:white;border-radius:15px;padding:22px;margin-bottom:14px}
+.hero h2{margin:0 0 8px;font-size:23px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}
+.stat{background:white;padding:14px 5px;border-radius:11px;text-align:center}
+.stat b{display:block;color:#c91d32;font-size:21px}
+.stat span{font-size:12px;color:#666}
+.post-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.avatar{width:40px;height:40px;background:#ffe5e8;border-radius:50%;display:grid;place-items:center;font-size:21px}
+.muted{color:#888;font-size:12px}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+.actions button{background:#f5f5f5;border:0;padding:9px 12px;border-radius:8px;color:#555}
+.page{display:none}.page.active{display:block}
+.red{color:#c91d32;font-weight:bold}
+footer{text-align:center;color:#999;font-size:12px;padding:25px}
+.empty{text-align:center;color:#888;padding:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand">🩸 Blood Network</div>
+ <div class="tag">এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</div>
+</header>
+<nav>
+ <button class="active" onclick="showPage('home',this)">🏠 হোম</button>
+ <button onclick="showPage('donors',this)">🩸 রক্তদাতা</button>
+ <button onclick="showPage('request',this)">🚨 রক্তের আবেদন</button>
+ <button onclick="showPage('post',this)">✍️ পোস্ট</button>
+ <button onclick="showPage('profile',this)">👤 প্রোফাইল</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="hero">
+  <h2>মানবতার বন্ধনে যুক্ত হও</h2>
+  <p>রক্তদাতা খুঁজুন, রক্তদানে এগিয়ে আসুন।</p>
+  <button class="btn" style="background:white;color:#c91d32" onclick="showPage('request')">জরুরি রক্ত প্রয়োজন?</button>
+ </div>
+ <div class="stats">
+  <div class="stat"><b id="donorCount">0</b><span>রক্তদাতা</span></div>
+  <div class="stat"><b id="requestCount">0</b><span>আবেদন</span></div>
+  <div class="stat"><b id="postCount">0</b><span>পোস্ট</span></div>
+ </div>
+ <div class="card"><h3>📰 সাম্প্রতিক পোস্ট</h3><div id="feed"></div></div>
+</section>
 
+<section id="donors" class="page">
+ <div class="card">
+  <h3>🩸 রক্তদাতা খুঁজুন</h3>
+  <select id="searchGroup"><option value="">সব রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+  <input id="searchDistrict" placeholder="জেলা বা এলাকার নাম">
+  <button class="btn" onclick="searchDonors()">খুঁজুন</button>
+ </div>
+ <div id="donorResults"></div>
+ <div class="card"><h3>আপনার তথ্য দিয়ে রক্তদাতা হিসেবে যুক্ত হন</h3>
+ <input id="dname" placeholder="আপনার নাম">
+ <select id="dgroup"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+ <input id="darea" placeholder="জেলা ও এলাকা">
+ <input id="dphone" placeholder="মোবাইল নম্বর (ঐচ্ছিক)">
+ <label><input type="checkbox" id="dconsent" style="width:auto"> আমার নম্বর অন্য সদস্যদের দেখাতে সম্মতি দিচ্ছি</label><br><br>
+ <button class="btn" onclick="addDonor()">নিবন্ধন করুন</button>
+ </div>
+</section>
+
+<section id="request" class="page">
+ <div class="card">
+  <h3>🚨 জরুরি রক্তের আবেদন</h3>
+  <input id="patient" placeholder="রোগীর নাম (ঐচ্ছিক)">
+  <select id="rgroup"><option value="">প্রয়োজনীয় রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+  <input id="hospital" placeholder="হাসপাতালের নাম">
+  <input id="rarea" placeholder="জেলা / এলাকা">
+  <input id="rdate" type="date">
+  <input id="rphone" placeholder="যোগাযোগ নম্বর">
+  <textarea id="details" placeholder="রক্তের পরিমাণ ও অন্যান্য তথ্য"></textarea>
+  <button class="btn" onclick="addRequest()">আবেদন প্রকাশ করুন</button>
+ </div>
+ <div id="requests"></div>
+</section>
+
+<section id="post" class="page">
+ <div class="card">
+  <h3>✍️ নতুন পোস্ট লিখুন</h3>
+  <textarea id="postText" placeholder="আপনার মনের কথা লিখুন..."></textarea>
+  <button class="btn" onclick="addPost()">পোস্ট করুন</button>
+ </div>
+ <div class="card"><h3>❤️ রক্তদানের অভিজ্ঞতা শেয়ার করুন</h3>
+  <input id="donorName" placeholder="দাতার নাম">
+  <select id="donationGroup"><option value="">রক্তের গ্রুপ</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+  <input id="donationHospital" placeholder="হাসপাতালের নাম">
+  <input id="donationArea" placeholder="স্থান / জেলা">
+  <input id="donationDate" type="date">
+  <textarea id="donationStory" placeholder="অভিজ্ঞতা লিখুন"></textarea>
+  <button class="btn" onclick="addDonation()">অভিজ্ঞতা শেয়ার করুন</button>
+ </div>
+</section>
+
+<section id="profile" class="page">
+ <div class="card">
+  <h3>👤 আমার প্রোফাইল</h3>
+  <p><b>Blood Network</b></p>
+  <p>একটি মানবিক রক্তদাতা ও স্বেচ্ছাসেবী নেটওয়ার্ক।</p>
+  <p class="muted">প্রোফাইল ও সদস্য নিবন্ধনের পূর্ণ ব্যবস্থা পরবর্তী সংস্করণে যুক্ত হবে।</p>
+ </div>
+ <div class="card"><h3>আমাদের লক্ষ্য</h3><p>বাংলাদেশের প্রতিটি প্রান্তে জরুরি সময়ে রক্তদাতা খুঁজে পাওয়া সহজ করা এবং স্বেচ্ছাসেবীদের এক প্ল্যাটফর্মে যুক্ত করা।</p></div>
+</section>
+</main>
+<footer>🩸 Blood Network · মানবতার পাশে, সবসময়</footer>
+<script>
+const get=(k)=>JSON.parse(localStorage.getItem(k)||"[]");
+const save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function showPage(id,btn){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ if(btn)btn.classList.add('active');
+ render();
+}
+function addPost(){
+ let t=document.getElementById('postText').value.trim();
+ if(!t)return alert('পোস্ট লিখুন');
+ let p=get('posts');p.unshift({text:t,date:new Date().toLocaleString('bn-BD'),likes:0});
+ save('posts',p);document.getElementById('postText').value='';render();showPage('home');
+}
+function addDonor(){
+ let name=dname.value.trim(),group=dgroup.value,area=darea.value.trim(),phone=dphone.value.trim();
+ if(!name||!group||!area)return alert('নাম, রক্তের গ্রুপ ও এলাকা লিখুন');
+ if(phone&&!/^[0-9+ -]{8,16}$/.test(phone))return alert('সঠিক মোবাইল নম্বর দিন');
+ if(phone&&!dconsent.checked)phone='';
+ let a=get('donors');a.push({name,group,area,phone});save('donors',a);
+ alert('এই ডেমো ডিভাইসে তথ্য সংরক্ষিত হয়েছে');dname.value=dgroup.value=darea.value=dphone.value='';render();
+}
+function searchDonors(){
+ let g=searchGroup.value,a=searchDistrict.value.toLowerCase();
+ let list=get('donors').filter(x=>(!g||x.group===g)&&(!a||x.area.toLowerCase().includes(a)));
+ donorResults.innerHTML=list.length?list.map(x=>`<div class="card"><b>${esc(x.name)}</b><p class="red">${esc(x.group)}</p><p>${esc(x.area)}</p>${x.phone?`<a href="tel:${esc(x.phone)}">কল করুন</a>`:'<span class="muted">নম্বর প্রকাশ করা হয়নি</span>'}</div>`).join(''):'<div class="empty">কোনো রক্তদাতা পাওয়া যায়নি</div>';
+}
+function addRequest(){
+ let group=rgroup.value,hos=hospital.value.trim(),area=rarea.value.trim(),phone=rphone.value.trim();
+ if(!group||!hos||!area||!phone)return alert('রক্তের গ্রুপ, হাসপাতাল, এলাকা ও যোগাযোগ নম্বর দিন');
+ let a=get('requests');a.unshift({patient:patient.value,group,hospital:hos,area,phone,date:rdate.value,details:details.value});
+ save('requests',a);alert('ডেমো আবেদন সংরক্ষিত হয়েছে');render();showPage('home');
+}
+function addDonation(){
+ let name=donorName.value.trim(),group=donationGroup.value,hos=donationHospital.value.trim(),area=donationArea.value.trim();
+ if(!name||!group||!hos||!area)return alert('প্রয়োজনীয় তথ্য পূরণ করুন');
+ let p=get('posts');p.unshift({text:`❤️ ${name} (${group}) রক্তদান করেছেন। হাসপাতাল: ${hos}। স্থান: ${area}। ${donationStory.value}`,date:donationDate.value||new Date().toLocaleDateString('bn-BD'),likes:0});
+ save('posts',p);render();showPage('home');
+}
+function like(i){let p=get('posts');p[i].likes++;save('posts',p);render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ let p=get('posts'),d=get('donors'),r=get('requests');
+ donorCount.textContent=d.length;requestCount.textContent=r.length;postCount.textContent=p.length;
+ feed.innerHTML=p.length?p.map((x,i)=>`<div class="card"><div class="post-head"><div class="avatar">🩸</div><div><b>Blood Network সদস্য</b><div class="muted">${esc(x.date)}</div></div></div><p>${esc(x.text)}</p><div class="actions"><button onclick="like(${i})">❤️ ${x.likes||0} লাইক</button></div></div>`).join(''):'<div class="empty">এখনো কোনো পোস্ট নেই</div>';
+ requests.innerHTML=r.map(x=>`<div class="card"><b class="red">জরুরি রক্ত প্রয়োজন · ${esc(x.group)}</b><p>হাসপাতাল: ${esc(x.hospital)}</p><p>এলাকা: ${esc(x.area)}</p><p>${esc(x.details)}</p><a href="tel:${esc(x.phone)}">যোগাযোগ করুন</a></div>`).join('');
+}
+render();
+    </script>
