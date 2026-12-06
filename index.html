@@ -92,13 +92,23 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #dfe2e9;border-ra
   <button id="nationalTab" onclick="showDirectoryTab('national')">৬৪ জেলার সংগঠন</button>
  </div>
  <div id="localDirectory" class="directory-panel active">
-  <div class="card"><h3>আমাদের স্থানীয় যোগাযোগ</h3><div id="localResults"></div></div>
+  <div class="card">
+   <h3>আমাদের স্থানীয় যোগাযোগ</h3>
+   <label for="localDistrict">জেলা নির্বাচন করুন</label>
+   <select id="localDistrict" onchange="showLocalOrganizations()">
+    <option value="">সব স্থানীয় জেলা</option>
+    <option value="গাজীপুর">গাজীপুর</option>
+    <option value="জামালপুর">জামালপুর</option>
+   </select>
+   <div id="localResults"></div>
+  </div>
  </div>
  <div id="nationalDirectory" class="directory-panel">
   <div class="card">
    <h3>সারা বাংলাদেশের সংগঠন</h3>
    <label for="nationalDistrict">জেলা নির্বাচন করুন</label>
    <select id="nationalDistrict" onchange="showNationalOrganizations()"><option value="">জেলা নির্বাচন করুন</option></select>
+   <div class="directory-empty" style="margin:10px 0">শুধু যেসব জেলার প্রকাশিত রক্তকেন্দ্রের তথ্য পাওয়া গেছে, সেগুলোই এখানে রাখা হয়েছে। গাজীপুর ও জামালপুরের স্থানীয় যোগাযোগ আলাদা স্থানীয় ডিরেক্টরিতে আছে। ব্যক্তিগত নম্বর প্রকাশের আগে সংশ্লিষ্ট ব্যক্তির সম্মতি নিতে হবে।</div>
    <div id="nationalResults"><div class="directory-empty">প্রথমে একটি জেলা নির্বাচন করুন।</div></div>
   </div>
  </div>
@@ -184,16 +194,17 @@ const nationalOrganizations=[
  {district:'মাগুরা',name:'আছিয়া খাতুন মেমোরিয়াল রেড ক্রিসেন্ট ব্লাড সেন্টার',type:'BDRCS রক্তকেন্দ্র',contacts:[{name:'যোগাযোগ',phone:'01913137366'},{name:'যোগাযোগ',phone:'01941989197'},{name:'সেন্টার',phone:'01941989198'}]}
 ];
 
-const allDistricts=['ঢাকা','গাজীপুর','নারায়ণগঞ্জ','নরসিংদী','মুন্সিগঞ্জ','মানিকগঞ্জ','টাঙ্গাইল','কিশোরগঞ্জ','ফরিদপুর','গোপালগঞ্জ','মাদারীপুর','রাজবাড়ী','শরীয়তপুর','চট্টগ্রাম','কক্সবাজার','কুমিল্লা','ব্রাহ্মণবাড়িয়া','চাঁদপুর','ফেনী','নোয়াখালী','লক্ষ্মীপুর','রাঙ্গামাটি','খাগড়াছড়ি','বান্দরবান','রাজশাহী','নাটোর','নওগাঁ','চাঁপাইনবাবগঞ্জ','পাবনা','সিরাজগঞ্জ','বগুড়া','জয়পুরহাট','খুলনা','যশোর','সাতক্ষীরা','বাগেরহাট','নড়াইল','মাগুরা','ঝিনাইদহ','কুষ্টিয়া','চুয়াডাঙ্গা','মেহেরপুর','বরিশাল','পটুয়াখালী','ভোলা','পিরোজপুর','বরগুনা','ঝালকাঠি','সিলেট','মৌলভীবাজার','হবিগঞ্জ','সুনামগঞ্জ','রংপুর','দিনাজপুর','কুড়িগ্রাম','গাইবান্ধা','নীলফামারী','লালমনিরহাট','পঞ্চগড়','ঠাকুরগাঁও','ময়মনসিংহ','জামালপুর','শেরপুর','নেত্রকোনা'];
+const allDistricts=["ঢাকা","চট্টগ্রাম","যশোর","দিনাজপুর","সিলেট","নাটোর","রাজশাহী","মাগুরা"];
 
 function directoryCard(item){const contacts=(item.contacts||[]).map(c=>{const tel=String(c.phone||'').replace(/[^0-9+]/g,'');return `<div class="directory-contact"><span>${safe(c.name)}<br><b>${safe(c.phone)}</b></span><a href="tel:${safe(tel)}">কল করুন</a></div>`;}).join('');return `<div class="directory-card"><h3>${safe(item.name||item.place)}</h3><p><b>সংগঠন:</b> ${safe(item.organization||item.type)}</p><p><b>জেলা:</b> ${safe(item.district)}</p>${item.category?`<p><b>ধরন:</b> ${safe(item.category)}</p>`:''}${contacts}</div>`;}
 
 window.showDirectoryTab=(tab)=>{ $('localDirectory').classList.toggle('active',tab==='local');$('nationalDirectory').classList.toggle('active',tab==='national');$('localTab').classList.toggle('active',tab==='local');$('nationalTab').classList.toggle('active',tab==='national');};
-function renderLocalDirectory(){$('localResults').innerHTML=`<p class="directory-count">মোট ${localOrganizations.length}টি স্থানীয় এন্ট্রি</p>`+localOrganizations.map(directoryCard).join('');}
+function renderLocalDirectory(){showLocalOrganizations();}
+window.showLocalOrganizations=()=>{const select=$('localDistrict');const d=select?select.value:'';const rows=d?localOrganizations.filter(x=>x.district===d):localOrganizations;const el=$('localResults');el.innerHTML=`<p class="directory-count">${d?safe(d)+' জেলায় ':''}মোট ${rows.length}টি স্থানীয় এন্ট্রি</p>`+(rows.length?rows.map(directoryCard).join(''):'<div class="directory-empty">এই জেলার স্থানীয় যোগাযোগ এখনো যুক্ত হয়নি।</div>');};
 function loadNationalDistricts(){const s=$('nationalDistrict');s.innerHTML='<option value="">জেলা নির্বাচন করুন</option>';allDistricts.forEach(d=>{const o=document.createElement('option');o.value=d;o.textContent=d;s.appendChild(o);});}
 window.showNationalOrganizations=()=>{const d=$('nationalDistrict').value,el=$('nationalResults');if(!d){el.innerHTML='<div class="directory-empty">প্রথমে একটি জেলা নির্বাচন করুন।</div>';return;}const rows=nationalOrganizations.filter(x=>x.district===d);if(!rows.length){el.innerHTML=`<div class="directory-empty"><b>${safe(d)} জেলার তথ্য</b><br>এই জেলার যাচাইকৃত প্রকাশিত সংগঠন/রক্তকেন্দ্রের তথ্য এখনো যুক্ত হয়নি।<br><br><b>তথ্য সংগ্রহাধীন</b></div>`;return;}el.innerHTML=`<p class="directory-count">${safe(d)} জেলায় ${rows.length}টি প্রকাশিত রক্তকেন্দ্রের এন্ট্রি</p>`+rows.map(directoryCard).join('');};
 
 loadNationalDistricts();renderLocalDirectory();loadHome();
 </script>
 </body>
-     </html>
+                                                                                                                                                                                                                                                                                                                        </html>
