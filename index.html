@@ -2,279 +2,261 @@
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#b9102b">
-<title>Blood Network</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#c9152b">
+<title>রক্তের সন্ধান | Blood Network</title>
 <style>
-:root{--red:#c9152b;--dark:#970d22;--bg:#f5f6fa;--white:#fff;--text:#20232a;--muted:#737985;--line:#e9eaf0}
+:root{--red:#c9152b;--dark:#970d20;--bg:#f5f6fa;--card:#fff;--text:#20232a;--muted:#737987;--line:#eceef2}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,"Noto Sans Bengali",sans-serif;padding-bottom:82px}
-header{background:linear-gradient(135deg,#e21b39,#900b20);color:white;padding:19px 17px 23px;border-radius:0 0 23px 23px}
-.top{display:flex;align-items:center;justify-content:space-between}
-.logo{font-size:22px;font-weight:800}
-header p{margin:7px 0 0;font-size:13px;opacity:.9}
-.container{max-width:760px;margin:auto;padding:14px}
-.card{background:white;padding:16px;border-radius:17px;margin-bottom:13px;box-shadow:0 3px 15px #10182809}
-h2{font-size:18px;margin:0 0 12px}
-h3{font-size:15px;margin:0 0 8px}
-p{line-height:1.6}
-.muted{color:var(--muted);font-size:13px}
-label{display:block;font-size:13px;font-weight:600;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;font-size:15px}
-button{border:0;border-radius:10px;padding:12px 14px;background:var(--red);color:white;font-weight:bold;font-size:14px}
-button:disabled{opacity:.5}
-.secondary{background:#fce9ec;color:var(--dark)}
-.outline{background:white;color:var(--red);border:1px solid var(--red)}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.actions button{flex:1}
-.hidden{display:none!important}
-.status{padding:11px;border-radius:10px;margin:10px 0;background:#fff2df;color:#795000;font-size:13px}
-.success{background:#e7f8ed;color:#176b38}
-.error{background:#ffeded;color:#a00019}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{background:white;border:1px solid var(--line);border-radius:15px;padding:16px 10px;text-align:center;min-height:104px}
-.tile .ico{font-size:27px;display:block;margin-bottom:7px}
-.tile b{font-size:13px}
-.hero{background:linear-gradient(135deg,#c9152b,#8e0b20);color:white;border-radius:17px;padding:19px;margin-bottom:14px}
-.hero h2{font-size:21px}
-.hero p{font-size:13px;margin-bottom:0}
-nav.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px calc(8px + env(safe-area-inset-bottom));z-index:5}
-nav.bottom button{background:transparent;color:#626774;padding:6px 5px;font-size:11px;flex:1}
-nav.bottom button span{display:block;font-size:20px;margin-bottom:3px}
-nav.bottom button.active{color:var(--red)}
+body{margin:0;background:var(--bg);font-family:Arial,"Noto Sans Bengali",sans-serif;color:var(--text)}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+header{background:linear-gradient(135deg,var(--red),var(--dark));color:white;padding:20px 17px 24px;border-radius:0 0 24px 24px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:21px;font-weight:800}
+.logo small{display:block;font-size:11px;font-weight:400;opacity:.85;margin-top:4px}
+.iconbtn{background:#ffffff25;color:white;border:1px solid #ffffff50;border-radius:12px;padding:10px}
+.welcome{margin-top:25px}
+.welcome h2{margin:0 0 7px;font-size:23px}
+.welcome p{margin:0;font-size:13px;opacity:.9}
+.container{max-width:760px;margin:auto;padding:15px 14px 100px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:-4px}
+.stat,.card,.tile{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px}
+.stat b{font-size:21px;color:var(--red)}
+.stat span{display:block;color:var(--muted);font-size:12px;margin-top:5px}
+.section-title{font-size:17px;margin:22px 2px 12px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{text-align:left;border:1px solid var(--line);color:var(--text);min-height:100px}
+.tile .emoji{font-size:25px;display:block;margin-bottom:10px}
+.tile b{font-size:14px}
+.tile small{display:block;color:var(--muted);margin-top:5px;font-size:11px}
+.card{margin-top:13px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #dfe2e8;border-radius:11px;background:white;margin:6px 0 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--red)}
+label{font-size:13px;font-weight:600}
+.btn{background:var(--red);color:white;border:0;padding:12px 16px;border-radius:11px;font-weight:700;width:100%;margin-top:5px}
+.btn.secondary{background:#fff0f2;color:var(--red)}
+.btn.gray{background:#eef0f4;color:#333}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .page{display:none}
 .page.active{display:block}
 .item{padding:12px 0;border-bottom:1px solid var(--line)}
 .item:last-child{border:0}
-.pill{display:inline-block;background:#fce9ec;color:#970d22;border-radius:20px;padding:4px 9px;font-size:11px}
-footer{text-align:center;padding:18px;color:var(--muted);font-size:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+.item b{display:block}
+.item small{display:block;color:var(--muted);margin-top:5px;line-height:1.5}
+.pill{display:inline-block;background:#fff0f2;color:var(--red);padding:5px 9px;border-radius:20px;font-size:11px;font-weight:bold}
+.notice{padding:12px;background:#fff6df;border-radius:12px;font-size:12px;color:#705316;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 3px calc(9px + env(safe-area-inset-bottom));z-index:5}
+.bottom button{border:0;background:none;color:#777;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:55px}
+.bottom button span{font-size:20px}
+.bottom button.active{color:var(--red);font-weight:bold}
+.auth{max-width:430px;margin:35px auto;padding:20px}
+.auth .card{padding:22px}
+.hidden{display:none!important}
+.muted{color:var(--muted);font-size:12px;line-height:1.6}
+h3{margin:0 0 13px}
+#message{position:fixed;top:12px;left:12px;right:12px;z-index:10;padding:12px;border-radius:12px;background:#222;color:white;display:none;font-size:13px}
+@media(min-width:600px){.tiles{grid-template-columns:repeat(3,1fr)}.stats{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
+<div id="message"></div>
 
+<section id="authScreen" class="auth">
+  <div class="card">
+    <div style="text-align:center;font-size:45px">🩸</div>
+    <h2 style="text-align:center;color:var(--red)">রক্তের সন্ধান</h2>
+    <p class="muted" style="text-align:center">মানবতার বন্ধনে, রক্তের প্রয়োজনে আমরা একসাথে।</p>
+    <div id="loginForm">
+      <h3>লগইন করো</h3>
+      <label>ইমেইল</label>
+      <input id="loginEmail" type="email" placeholder="তোমার ইমেইল">
+      <label>পাসওয়ার্ড</label>
+      <input id="loginPassword" type="password" placeholder="পাসওয়ার্ড">
+      <button class="btn" onclick="login()">লগইন</button>
+      <button class="btn secondary" onclick="showRegister()">নতুন অ্যাকাউন্ট তৈরি</button>
+    </div>
+    <div id="registerForm" class="hidden">
+      <h3>নতুন সদস্য হও</h3>
+      <label>পূর্ণ নাম</label>
+      <input id="regName" placeholder="তোমার নাম">
+      <label>ইমেইল</label>
+      <input id="regEmail" type="email" placeholder="ইমেইল">
+      <label>পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)</label>
+      <input id="regPassword" type="password" placeholder="পাসওয়ার্ড">
+      <button class="btn" onclick="register()">রেজিস্ট্রেশন</button>
+      <button class="btn gray" onclick="showLogin()">আগের অ্যাকাউন্টে লগইন</button>
+    </div>
+    <p class="muted">শুধু নিজের অ্যাকাউন্টের তথ্য ব্যবহার করো। পাসওয়ার্ড কারও সঙ্গে শেয়ার করবে না।</p>
+  </div>
+</section>
+
+<div id="app" class="hidden">
 <header>
- <div class="top">
-  <div class="logo">🩸 Blood Network</div>
-  <button class="secondary" id="headerBell">🔔</button>
- </div>
- <p>এক ফোঁটা রক্ত, বাঁচাতে পারে একটি জীবন।</p>
+  <div class="top">
+    <div class="logo">🩸 রক্তের সন্ধান<small>BLOOD NETWORK · BANGLADESH</small></div>
+    <button class="iconbtn" onclick="openPage('profile')">👤</button>
+  </div>
+  <div class="welcome">
+    <h2>স্বাগতম, <span id="welcomeName">সদস্য</span>!</h2>
+    <p>মানবতার প্রয়োজনে পাশে থাকুন।</p>
+  </div>
 </header>
 
 <main class="container">
- <div id="message" class="hidden"></div>
-
- <!-- LOGIN -->
- <section id="authSection" class="card">
-  <h2>Blood Network-এ স্বাগতম</h2>
-  <p class="muted">ইমেইল দিয়ে অ্যাকাউন্ট খুলুন অথবা লগইন করুন।</p>
-  <form id="authForm">
-   <div id="nameWrap">
-    <label>আপনার নাম</label>
-    <input id="authName" placeholder="সম্পূর্ণ নাম">
-   </div>
-   <label>ইমেইল</label>
-   <input id="authEmail" type="email" required placeholder="example@gmail.com">
-   <label>পাসওয়ার্ড</label>
-   <input id="authPassword" type="password" minlength="6" required placeholder="কমপক্ষে ৬ অক্ষর">
-   <div class="actions">
-    <button id="authSubmit">অ্যাকাউন্ট খুলুন</button>
-    <button type="button" class="secondary" id="toggleAuth">লগইন</button>
-   </div>
-  </form>
-  <p class="muted">Phone OTP নেই। Firebase Authentication ব্যবহার করা হয়।</p>
- </section>
-
- <section id="appSection" class="hidden">
-  <div class="card" style="display:flex;justify-content:space-between;align-items:center">
-   <div><b id="welcome">স্বাগতম</b><div class="muted" id="userEmail"></div></div>
-   <button class="secondary" id="logoutBtn">লগআউট</button>
+<section id="home" class="page active">
+  <div class="stats">
+    <div class="stat"><b>৮টি</b><span>ব্লাড গ্রুপ</span></div>
+    <div class="stat"><b>৬৪টি</b><span>জেলা</span></div>
+    <div class="stat"><b>বাংলাদেশ</b><span>আমাদের কর্মক্ষেত্র</span></div>
+    <div class="stat"><b>একসাথে</b><span>মানবতার বন্ধনে</span></div>
   </div>
+  <h3 class="section-title">প্রধান সেবাসমূহ</h3>
+  <div class="tiles">
+    <button class="tile" onclick="openPage('search')"><span class="emoji">🔎</span><b>রক্তদাতা খুঁজুন</b><small>গ্রুপ ও এলাকা দিয়ে সার্চ</small></button>
+    <button class="tile" onclick="openPage('request')"><span class="emoji">🚨</span><b>রক্তের অনুরোধ</b><small>জরুরি রক্তের পোস্ট</small></button>
+    <button class="tile" onclick="openPage('donor')"><span class="emoji">🩸</span><b>ডোনার নিবন্ধন</b><small>প্রাপ্তবয়স্কদের জন্য</small></button>
+    <button class="tile" onclick="openPage('districts')"><span class="emoji">🇧🇩</span><b>৬৪ জেলা</b><small>জেলাভিত্তিক তালিকা</small></button>
+    <button class="tile" onclick="openPage('history')"><span class="emoji">📊</span><b>রক্তদানের ইতিহাস</b><small>নিজের রেকর্ড</small></button>
+    <button class="tile" onclick="openPage('teams')"><span class="emoji">🤝</span><b>টিম নেটওয়ার্ক</b><small>সাংগঠনিক কার্যক্রম</small></button>
+    <button class="tile" onclick="openPage('directory')"><span class="emoji">🏥</span><b>হাসপাতাল ডিরেক্টরি</b><small>পরবর্তী ধাপে চালু হবে</small></button>
+    <button class="tile" onclick="openPage('about')"><span class="emoji">ℹ️</span><b>অ্যাপ সম্পর্কে</b><small>আমাদের পরিচিতি</small></button>
+  </div>
+  <div class="card">
+    <h3>❤️ আমাদের লক্ষ্য</h3>
+    <p class="muted">বাংলাদেশের প্রতিটি এলাকায় রক্তদাতা ও স্বেচ্ছাসেবকদের একটি মানবিক নেটওয়ার্ক গড়ে তোলা।</p>
+  </div>
+</section>
 
-  <!-- HOME -->
-  <section class="page active" id="page-home">
-   <div class="hero">
-    <h2>স্বাগতম, <span id="heroName">সদস্য</span> ❤️</h2>
-    <p>মানবতার সেবায় একসঙ্গে কাজ করি।</p>
-   </div>
-   <div class="grid">
-    <button class="tile" data-go="blood"><span class="ico">🩸</span><b>Blood Directory</b></button>
-    <button class="tile" data-go="request"><span class="ico">🚨</span><b>রক্তের অনুরোধ</b></button>
-    <button class="tile" data-go="district"><span class="ico">🇧🇩</span><b>৬৪ জেলা</b></button>
-    <button class="tile" data-go="college"><span class="ico">🎓</span><b>College Network</b></button>
-    <button class="tile" data-go="teams"><span class="ico">👥</span><b>Our Teams</b></button>
-    <button class="tile" data-go="history"><span class="ico">📅</span><b>Donation History</b></button>
-    <button class="tile" data-go="profile"><span class="ico">👤</span><b>My Profile</b></button>
-    <button class="tile" data-go="settings"><span class="ico">⚙️</span><b>Settings</b></button>
-    <button class="tile" data-go="about"><span class="ico">ℹ️</span><b>আমাদের পরিচয়</b></button>
-   </div>
-   <div class="card" style="margin-top:14px">
-    <h2>❤️ মানবতার বার্তা</h2>
-    <p class="muted">রক্তের প্রয়োজনে সঠিক তথ্য দিন। জরুরি চিকিৎসার জন্য সরাসরি হাসপাতাল বা অনুমোদিত ব্লাড ব্যাংকের সঙ্গে যোগাযোগ করুন।</p>
-   </div>
-  </section>
-
-  <!-- BLOOD -->
-  <section class="page" id="page-blood">
-   <div class="card">
-    <h2>🩸 Blood Directory</h2>
-    <p class="muted">সম্মতিসহ নিবন্ধিত প্রাপ্তবয়স্ক ডোনারদের তালিকা।</p>
+<section id="search" class="page">
+  <h3 class="section-title">🔎 রক্তদাতা অনুসন্ধান</h3>
+  <div class="card">
     <label>রক্তের গ্রুপ</label>
-    <select id="searchBlood">
-     <option value="">সব গ্রুপ</option>
-     <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-     <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
+    <select id="searchGroup">
+      <option value="">সব গ্রুপ</option>
+      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+      <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
     </select>
-    <label>জেলা</label><input id="searchDistrict" placeholder="জেলার নাম">
-    <button id="searchBtn" style="width:100%;margin-top:12px">ডোনার খুঁজুন</button>
-   </div>
-   <div class="card"><h2>ডোনার তালিকা</h2><div id="donorResults" class="muted">সার্চ করে ডোনার খুঁজুন।</div></div>
-   <div class="card">
-    <h3>ডোনার হিসেবে আগ্রহ নিবন্ধন</h3>
-    <p class="muted">শুধু ১৮ বছর বা তার বেশি বয়সীরা আগ্রহ জানাতে পারবেন। বয়স ও স্বাস্থ্যগত যোগ্যতা হাসপাতাল বা ব্লাড ব্যাংক যাচাই করবে।</p>
-    <label><input id="adultConfirm" type="checkbox" style="width:auto"> আমি ১৮ বছর বা তার বেশি বয়সী</label>
-    <label><input id="donorToggle" type="checkbox" style="width:auto"> আমি রক্তদানে আগ্রহী</label>
-    <label><input id="phoneConsent" type="checkbox" style="width:auto"> আমার ফোন নম্বর লগইন করা সদস্যদের দেখানো যাবে</label>
-    <button id="saveDonorBtn" style="width:100%;margin-top:12px">আগ্রহ সংরক্ষণ</button>
-   </div>
-  </section>
+    <label>জেলা</label>
+    <select id="searchDistrict"><option value="">সব জেলা</option></select>
+    <button class="btn" onclick="searchDonors()">ডোনার খুঁজুন</button>
+  </div>
+  <div class="card"><div id="donorResults" class="muted">অনুসন্ধানের ফলাফল এখানে দেখা যাবে।</div></div>
+</section>
 
-  <!-- REQUEST -->
-  <section class="page" id="page-request">
-   <div class="card">
-    <h2>🚨 জরুরি রক্তের অনুরোধ</h2>
-    <form id="requestForm">
-     <label>রক্তের গ্রুপ</label>
-     <select id="rBlood" required>
-      <option value="">নির্বাচন করুন</option>
-      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-      <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-     </select>
-     <label>কত ব্যাগ প্রয়োজন?</label><input id="rBags" type="number" min="1" max="10" step="1" required>
-     <label>হাসপাতাল</label><input id="rHospital" required maxlength="100">
-     <label>বিভাগ</label><input id="rDivision" required maxlength="60">
-     <label>জেলা</label><input id="rDistrict" required maxlength="60">
-     <label>উপজেলা</label><input id="rUpazila" maxlength="60">
-     <label>প্রয়োজনের তারিখ</label><input id="rDate" type="date" required>
-     <label>অতিরিক্ত তথ্য (রোগীর ব্যক্তিগত তথ্য নয়)</label><textarea id="rDetails" maxlength="500"></textarea>
-     <button style="width:100%;margin-top:13px">অনুরোধ প্রকাশ করুন</button>
-    </form>
-   </div>
-   <div class="card"><h2>সাম্প্রতিক অনুরোধ</h2><div id="requestResults" class="muted">লোড হচ্ছে...</div></div>
-  </section>
+<section id="donor" class="page">
+  <h3 class="section-title">🩸 ডোনার নিবন্ধন</h3>
+  <div class="notice">এই নিবন্ধন কেবল প্রাপ্তবয়স্কদের জন্য। রক্তদানের বয়স ও স্বাস্থ্যগত যোগ্যতা হাসপাতাল বা ব্লাড ব্যাংক যাচাই করবে। অপ্রাপ্তবয়স্করা ডোনার হিসেবে নিবন্ধন করবে না।</div>
+  <div class="card">
+    <label>রক্তের গ্রুপ</label>
+    <select id="donorGroup"><option value="">নির্বাচন করো</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+    <label>বিভাগ</label><input id="donorDivision" placeholder="যেমন: ঢাকা">
+    <label>জেলা</label><select id="donorDistrict"></select>
+    <label>উপজেলা / থানা</label><input id="donorUpazila" placeholder="উপজেলা বা থানা">
+    <label>সাধারণ এলাকা</label><input id="donorArea" placeholder="ইউনিয়ন / ওয়ার্ড / এলাকা">
+    <label>মোবাইল নম্বর (ঐচ্ছিক)</label><input id="donorPhone" type="tel" placeholder="01XXXXXXXXX">
+    <label style="display:flex;gap:8px;align-items:flex-start"><input id="phoneVisible" type="checkbox" style="width:auto;margin:2px 0"> আমার সম্মতিতে লগইন করা সদস্যরা আমার ফোন নম্বর দেখতে পারবেন।</label>
+    <label style="display:flex;gap:8px;align-items:flex-start"><input id="ageConfirm" type="checkbox" style="width:auto;margin:2px 0"> আমি ১৮ বছর বা তার বেশি বয়সী এবং হাসপাতালের যোগ্যতা যাচাই মেনে চলব।</label>
+    <button class="btn" onclick="saveDonor()">ডোনার তথ্য সংরক্ষণ</button>
+  </div>
+</section>
 
-  <!-- DISTRICTS -->
-  <section class="page" id="page-district">
-   <div class="card">
-    <h2>🇧🇩 বাংলাদেশের ৬৪ জেলা</h2>
-    <p class="muted">জেলা নির্বাচন করে সেই এলাকার তথ্য খুঁজে দেখো।</p>
-    <input id="districtSearch" placeholder="জেলা খুঁজুন...">
-    <div id="districtList" style="margin-top:12px"></div>
-   </div>
-  </section>
+<section id="request" class="page">
+  <h3 class="section-title">🚨 জরুরি রক্তের অনুরোধ</h3>
+  <div class="card">
+    <label>রোগীর প্রয়োজনীয় রক্তের গ্রুপ</label>
+    <select id="reqGroup"><option value="">নির্বাচন করো</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+    <label>কত ইউনিট প্রয়োজন?</label>
+    <input id="reqBags" type="number" min="1" max="10" step="1" value="1">
+    <label>হাসপাতালের নাম</label><input id="reqHospital" placeholder="হাসপাতালের নাম">
+    <label>জেলা</label><select id="reqDistrict"></select>
+    <label>উপজেলা / এলাকা</label><input id="reqArea" placeholder="এলাকার নাম">
+    <label>কবে রক্ত প্রয়োজন?</label><input id="reqDate" type="datetime-local">
+    <label>যোগাযোগের নম্বর</label><input id="reqPhone" type="tel" placeholder="01XXXXXXXXX">
+    <label>অতিরিক্ত তথ্য</label><textarea id="reqDetails" rows="3" placeholder="প্রয়োজনীয় তথ্য"></textarea>
+    <button class="btn" onclick="createRequest()">অনুরোধ প্রকাশ</button>
+  </div>
+  <h3 class="section-title">সাম্প্রতিক অনুরোধ</h3>
+  <div class="card" id="requestList">লোড হচ্ছে...</div>
+</section>
 
-  <!-- COLLEGE -->
-  <section class="page" id="page-college">
-   <div class="card">
-    <h2>🎓 College Network</h2>
-    <p>কলেজভিত্তিক স্বেচ্ছাসেবী নেটওয়ার্ক গড়ে তোলার উদ্যোগ।</p>
-    <label>কলেজের নাম</label><input id="collegeName" placeholder="কলেজের নাম">
-    <label>জেলা</label><input id="collegeDistrict" placeholder="জেলার নাম">
-    <button id="collegeSubmit" style="width:100%;margin-top:12px">কলেজের প্রস্তাব পাঠান</button>
-    <p class="muted">এই সংস্করণে কলেজের প্রস্তাব স্থানীয়ভাবে দেখানো হয় না; Firebase-এ জমা দেওয়ার সুবিধা পরবর্তী ডেটাবেজ আপডেটে যোগ করতে হবে।</p>
-   </div>
-  </section>
+<section id="history" class="page">
+  <h3 class="section-title">📊 আমার রক্তদানের ইতিহাস</h3>
+  <div class="card">
+    <label>রক্তদানের তারিখ</label><input id="donationDate" type="date">
+    <label>কোথায় রক্তদান করেছেন? (ঐচ্ছিক)</label><input id="donationPlace" placeholder="হাসপাতাল বা প্রতিষ্ঠান">
+    <button class="btn" onclick="addDonation()">রেকর্ড সংরক্ষণ</button>
+  </div>
+  <div class="card"><h3>আমার রেকর্ড</h3><div id="historyList">লোড হচ্ছে...</div></div>
+  <p class="muted">রেকর্ড সদস্যের দেওয়া তথ্যের ভিত্তিতে সংরক্ষিত হবে; এটি হাসপাতাল-যাচাইকৃত সনদ নয়।</p>
+</section>
 
-  <!-- TEAMS -->
-  <section class="page" id="page-teams">
-   <div class="card">
-    <h2>👥 Blood Network Teams</h2>
-    <div class="item"><b>জেলা টিম</b><p class="muted">জেলাভিত্তিক স্বেচ্ছাসেবী সমন্বয়</p></div>
-    <div class="item"><b>উপজেলা টিম</b><p class="muted">স্থানীয় পর্যায়ে সহযোগিতা</p></div>
-    <div class="item"><b>কলেজ টিম</b><p class="muted">শিক্ষাপ্রতিষ্ঠানভিত্তিক নেটওয়ার্ক</p></div>
-    <p class="muted">টিমের সদস্যপদ ও দায়িত্ব বণ্টনের জন্য আলাদা যাচাইকৃত Team Management ব্যবস্থা পরবর্তী ধাপে যোগ করতে হবে।</p>
-   </div>
-  </section>
+<section id="districts" class="page">
+  <h3 class="section-title">🇧🇩 বাংলাদেশের ৬৪ জেলা</h3>
+  <input id="districtFilter" placeholder="জেলার নাম লিখে খুঁজুন" oninput="filterDistricts()">
+  <div class="card" id="districtList"></div>
+</section>
 
-  <!-- PROFILE -->
-  <section class="page" id="page-profile">
-   <div class="card">
-    <h2>👤 আমার প্রোফাইল</h2>
-    <form id="profileForm">
-     <label>নাম</label><input id="pName" required maxlength="70">
-     <label>ফোন নম্বর (ঐচ্ছিক)</label><input id="pPhone" type="tel" maxlength="20">
-     <label>রক্তের গ্রুপ</label>
-     <select id="pBlood" required>
-      <option value="">নির্বাচন করুন</option>
-      <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
-      <option>AB+</option><option>AB-</option><option>O+</option><option>O-</option>
-     </select>
-     <label>বিভাগ</label><input id="pDivision" required>
-     <label>জেলা</label><input id="pDistrict" required>
-     <label>উপজেলা / থানা</label><input id="pUpazila">
-     <label>ঠিকানা (ব্যক্তিগত)</label><input id="pAddress" maxlength="180">
-     <button style="width:100%;margin-top:13px">প্রোফাইল সংরক্ষণ</button>
-    </form>
-   </div>
-  </section>
+<section id="teams" class="page">
+  <h3 class="section-title">🤝 টিম নেটওয়ার্ক</h3>
+  <div class="card">
+    <p>আমাদের পরিকল্পনায় রয়েছে কেন্দ্রীয়, বিভাগীয়, জেলা, উপজেলা, থানা, ইউনিয়ন, ওয়ার্ড, গ্রাম ও শিক্ষাপ্রতিষ্ঠানভিত্তিক টিম।</p>
+    <p class="muted">টিমে যোগদান, নতুন টিম তৈরি ও সদস্য ব্যবস্থাপনা পরবর্তী ধাপে Firebase ডেটাবেজ ও অনুমোদন ব্যবস্থা যুক্ত করে চালু করা হবে।</p>
+  </div>
+</section>
 
-  <!-- HISTORY -->
-  <section class="page" id="page-history">
-   <div class="card">
-    <h2>📅 Donation History</h2>
-    <form id="historyForm">
-     <label>তারিখ</label><input id="dDate" type="date" required>
-     <label>হাসপাতাল / ব্লাড ব্যাংক</label><input id="dHospital" required>
-     <label>জেলা</label><input id="dDistrict" required>
-     <button style="width:100%;margin-top:12px">রেকর্ড সংরক্ষণ</button>
-    </form>
-   </div>
-   <div class="card"><h2>আমার রেকর্ড</h2><div id="historyResults" class="muted">লোড হচ্ছে...</div></div>
-  </section>
+<section id="directory" class="page">
+  <h3 class="section-title">🏥 হাসপাতাল ও ব্লাড ব্যাংক</h3>
+  <div class="card">
+    <p>হাসপাতাল, ব্লাড ব্যাংক, কলেজ ও বিশ্ববিদ্যালয়ের অনুসন্ধানযোগ্য ডিরেক্টরি এই সংস্করণের পরবর্তী ধাপে যুক্ত হবে।</p>
+  </div>
+</section>
 
-  <!-- SETTINGS -->
-  <section class="page" id="page-settings">
-   <div class="card">
-    <h2>⚙️ Settings</h2>
-    <div class="item"><b>অ্যাকাউন্ট</b><p class="muted" id="settingsEmail"></p></div>
-    <div class="item"><b>ভাষা</b><p class="muted">বাংলা</p></div>
-    <div class="item"><b>নোটিফিকেশন</b><p class="muted">এই সংস্করণে Push Notification চালু করা হয়নি।</p></div>
-    <div class="item"><b>গোপনীয়তা</b><p class="muted">ব্যক্তিগত ঠিকানা পাবলিক ডোনার তালিকায় দেখানো হয় না।</p></div>
-    <button id="settingsLogout" class="secondary" style="width:100%">লগআউট</button>
-   </div>
-  </section>
+<section id="profile" class="page">
+  <h3 class="section-title">👤 আমার প্রোফাইল</h3>
+  <div class="card">
+    <label>পূর্ণ নাম</label><input id="profileName" placeholder="তোমার নাম">
+    <label>মোবাইল নম্বর</label><input id="profilePhone" placeholder="মোবাইল নম্বর">
+    <label>রক্তের গ্রুপ</label>
+    <select id="profileGroup"><option value="">নির্বাচন করো</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option><option>O+</option><option>O-</option></select>
+    <label>বিভাগ</label><input id="profileDivision" placeholder="বিভাগ">
+    <label>জেলা</label><select id="profileDistrict"></select>
+    <label>উপজেলা / থানা</label><input id="profileUpazila" placeholder="উপজেলা বা থানা">
+    <label>সাধারণ এলাকা</label><input id="profileArea" placeholder="এলাকার নাম">
+    <button class="btn" onclick="saveProfile()">প্রোফাইল আপডেট</button>
+    <button class="btn secondary" onclick="logout()">লগআউট</button>
+  </div>
+  <div class="card"><p class="muted">তোমার ইমেইল: <b id="profileEmail"></b></p><p class="muted">ব্যক্তিগত বাসার সম্পূর্ণ ঠিকানা এখানে প্রকাশ করা হবে না।</p></div>
+</section>
 
-  <!-- ABOUT -->
-  <section class="page" id="page-about">
-   <div class="card" style="text-align:center">
-    <div style="font-size:48px">🩸</div>
-    <h2>Blood Network</h2>
-    <p>Connecting People, Saving Lives.</p>
-    <hr style="border:0;border-top:1px solid #eee">
-    <h3>Founder & CEO</h3>
-    <h2 style="color:#c9152b">Mohammad Bulbul Ahmed</h2>
+<section id="about" class="page">
+  <h3 class="section-title">ℹ️ রক্তের সন্ধান সম্পর্কে</h3>
+  <div class="card">
+    <h3>🩸 রক্তের সন্ধান</h3>
+    <p>রক্তের সন্ধান একটি বাংলাদেশব্যাপী রক্তদাতা অনুসন্ধান, স্বেচ্ছাসেবক ব্যবস্থাপনা ও মানবিক কার্যক্রমের ডিজিটাল প্ল্যাটফর্ম।</p>
+    <p>আমাদের লক্ষ্য দেশের প্রতিটি এলাকায় রক্তদাতা ও মানবিক মানুষকে একটি নেটওয়ার্কের আওতায় আনা।</p>
+    <hr style="border:0;border-top:1px solid var(--line)">
+    <b>Founder & CEO</b>
+    <p>Mohammad Bulbul Ahmed</p>
     <p class="muted">Gazipur, Dhaka, Bangladesh</p>
-    <p class="muted">একটি স্বেচ্ছাসেবী উদ্যোগ।</p>
-   </div>
-  </section>
- </section>
+    <p class="muted">Version 3.0 · Blood Network</p>
+  </div>
+</section>
 </main>
 
-<nav class="bottom hidden" id="bottomNav">
- <button class="active" data-page="home"><span>⌂</span>হোম</button>
- <button data-page="blood"><span>🩸</span>Blood</button>
- <button data-page="request"><span>🚨</span>অনুরোধ</button>
- <button data-page="teams"><span>👥</span>টিম</button>
- <button data-page="profile"><span>👤</span>প্রোফাইল</button>
+<nav class="bottom">
+  <button class="active" data-page="home" onclick="openPage('home',this)"><span>🏠</span>হোম</button>
+  <button data-page="search" onclick="openPage('search',this)"><span>🔎</span>রক্ত খুঁজুন</button>
+  <button data-page="request" onclick="openPage('request',this)"><span>🚨</span>অনুরোধ</button>
+  <button data-page="teams" onclick="openPage('teams',this)"><span>🤝</span>টিম</button>
+  <button data-page="profile" onclick="openPage('profile',this)"><span>👤</span>প্রোফাইল</button>
 </nav>
-<footer>Blood Network · Connecting People, Saving Lives</footer>
+</div>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,onAuthStateChanged,signOut}
- from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,getDoc,addDoc,collection,getDocs,query,where,deleteDoc,serverTimestamp}
- from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import {getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,getDoc,setDoc,collection,addDoc,getDocs,query,where,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig={
  apiKey:"AIzaSyANbZcib_LTZvqSQmCA7-RyFWeprA35aP4",
@@ -285,167 +267,167 @@ const firebaseConfig={
  appId:"1:416408288099:web:6042c5d1c4d1d79de53156",
  measurementId:"G-TDH6W79KTM"
 };
-const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
+let currentUser=null,profile={};
+
+const districts={
+"ঢাকা বিভাগ":["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","মুন্সীগঞ্জ","মানিকগঞ্জ","টাঙ্গাইল","কিশোরগঞ্জ","ফরিদপুর","গোপালগঞ্জ","মাদারীপুর","রাজবাড়ী","শরীয়তপুর"],
+"চট্টগ্রাম বিভাগ":["চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া","চাঁদপুর","ফেনী","নোয়াখালী","লক্ষ্মীপুর","রাঙামাটি","খাগড়াছড়ি","বান্দরবান"],
+"রাজশাহী বিভাগ":["রাজশাহী","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","পাবনা","সিরাজগঞ্জ","বগুড়া","জয়পুরহাট"],
+"খুলনা বিভাগ":["খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","নড়াইল","মাগুরা","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর"],
+"বরিশাল বিভাগ":["বরিশাল","ভোলা","পটুয়াখালী","পিরোজপুর","বরগুনা","ঝালকাঠি"],
+"সিলেট বিভাগ":["সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"],
+"রংপুর বিভাগ":["রংপুর","দিনাজপুর","গাইবান্ধা","কুড়িগ্রাম","লালমনিরহাট","নীলফামারী","পঞ্চগড়","ঠাকুরগাঁও"],
+"ময়মনসিংহ বিভাগ":["ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোণা"]
+};
+const allDistricts=Object.values(districts).flat();
 const $=id=>document.getElementById(id);
-let currentUser=null,profile={},isLogin=false,currentPage="home",pageStack=[];
-function msg(t,type="status"){const e=$("message");e.textContent=t;e.className="status "+type;e.scrollIntoView({behavior:"smooth",block:"start"});}
-function clearMsg(){$("message").className="hidden";}
-function showPage(p,push=true){
- if(!$("page-"+p))return;
- if(push&&p!==currentPage)pageStack.push(currentPage);
- document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));
- $("page-"+p).classList.add("active");
- document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===p));
- currentPage=p;window.scrollTo(0,0);
- if(p==="request")loadRequests();
- if(p==="history")loadHistory();
- if(p==="district")renderDistricts();
-}
-document.querySelectorAll("[data-page]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.page)));
-document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showPage(b.dataset.go)));
-$("headerBell").onclick=()=>msg("এই সংস্করণে Push Notification এখনো চালু হয়নি।");
-$("toggleAuth").onclick=()=>{
- isLogin=!isLogin;$("nameWrap").classList.toggle("hidden",isLogin);
- $("authSubmit").textContent=isLogin?"লগইন":"অ্যাকাউন্ট খুলুন";
- $("toggleAuth").textContent=isLogin?"নতুন অ্যাকাউন্ট খুলুন":"আগে অ্যাকাউন্ট আছে? লগইন";
- clearMsg();
-};
-$("authForm").onsubmit=async e=>{
- e.preventDefault();clearMsg();
- try{
-  const email=$("authEmail").value.trim(),pass=$("authPassword").value;
-  if(isLogin)await signInWithEmailAndPassword(auth,email,pass);
-  else{
-   const name=$("authName").value.trim();if(!name)return msg("নাম লিখুন।","error");
-   const c=await createUserWithEmailAndPassword(auth,email,pass);
-   await setDoc(doc(db,"users",c.user.uid),{name,email,phone:"",bloodGroup:"",division:"",district:"",upazila:"",address:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
-  }
- }catch(e){msg(errText(e),"error");}
-};
-function errText(e){
- const m={"auth/email-already-in-use":"এই ইমেইলে অ্যাকাউন্ট আছে।","auth/invalid-email":"সঠিক ইমেইল লিখুন।","auth/weak-password":"পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।","auth/invalid-credential":"ইমেইল বা পাসওয়ার্ড সঠিক নয়.","permission-denied":"Firestore Rules পরীক্ষা করুন।"};
- return m[e.code]||("সমস্যা: "+e.message);
-}
-onAuthStateChanged(auth,async user=>{
- currentUser=user;
- if(!user){$("authSection").classList.remove("hidden");$("appSection").classList.add("hidden");$("bottomNav").classList.add("hidden");return;}
- $("authSection").classList.add("hidden");$("appSection").classList.remove("hidden");$("bottomNav").classList.remove("hidden");
- $("userEmail").textContent=user.email||"";$("settingsEmail").textContent=user.email||"";
- try{
-  const s=await getDoc(doc(db,"users",user.uid));
-  if(!s.exists())throw new Error("প্রোফাইল পাওয়া যায়নি।");
-  profile=s.data();fillProfile();updateWelcome();showPage("home",false);
-  await loadRequests();
- }catch(e){msg("প্রোফাইল লোড হয়নি: "+e.message,"error");}
-});
-function updateWelcome(){
- $("welcome").textContent="স্বাগতম, "+(profile.name||"সদস্য");
- $("heroName").textContent=profile.name||"সদস্য";
-}
-function fillProfile(){
- $("pName").value=profile.name||"";$("pPhone").value=profile.phone||"";
- $("pBlood").value=profile.bloodGroup||"";$("pDivision").value=profile.division||"";
- $("pDistrict").value=profile.district||"";$("pUpazila").value=profile.upazila||"";
- $("pAddress").value=profile.address||"";
-}
-$("profileForm").onsubmit=async e=>{
- e.preventDefault();
- const d={name:$("pName").value.trim(),phone:$("pPhone").value.trim(),bloodGroup:$("pBlood").value,division:$("pDivision").value.trim(),district:$("pDistrict").value.trim(),upazila:$("pUpazila").value.trim(),address:$("pAddress").value.trim(),email:currentUser.email,updatedAt:serverTimestamp()};
- try{await setDoc(doc(db,"users",currentUser.uid),d,{merge:true});profile={...profile,...d};updateWelcome();msg("প্রোফাইল সংরক্ষণ হয়েছে।","success");}
- catch(e){msg("সংরক্ষণ হয়নি: "+e.message,"error");}
-};
-$("saveDonorBtn").onclick=async()=>{
- const interested=$("donorToggle").checked,adult=$("adultConfirm").checked,visible=$("phoneConsent").checked;
- if(interested&&!adult)return msg("১৮ বছরের কম বয়সীরা ডোনার হিসেবে নিবন্ধন করতে পারবে না।","error");
- if(interested&&(!profile.name||!profile.bloodGroup||!profile.district||!profile.division))return msg("আগে প্রোফাইল সম্পূর্ণ করো।","error");
- try{
-  if(interested){
-   const d={uid:currentUser.uid,name:profile.name,bloodGroup:profile.bloodGroup,division:profile.division,district:profile.district,upazila:profile.upazila||"",phoneVisible:visible,donorInterested:true,ageConfirmed:true,updatedAt:serverTimestamp()};
-   if(visible&&profile.phone)d.phone=profile.phone;
-   await setDoc(doc(db,"publicDonors",currentUser.uid),d);
-   msg("আগ্রহ সংরক্ষিত হয়েছে। যোগ্যতা হাসপাতাল বা ব্লাড ব্যাংক যাচাই করবে।","success");
-  }else{await deleteDoc(doc(db,"publicDonors",currentUser.uid));msg("ডোনার আগ্রহ বন্ধ হয়েছে।","success");}
- }catch(e){msg("সংরক্ষণ হয়নি: "+e.message,"error");}
-};
-$("searchBtn").onclick=async()=>{
- $("donorResults").textContent="খোঁজা হচ্ছে...";
- try{
-  const s=await getDocs(collection(db,"publicDonors")),blood=$("searchBlood").value,district=$("searchDistrict").value.trim().toLowerCase();
-  const rows=s.docs.map(x=>x.data()).filter(x=>x.donorInterested&&(!blood||x.bloodGroup===blood)&&(!district||(x.district||"").toLowerCase().includes(district)));
-  $("donorResults").innerHTML="";
-  if(!rows.length){$("donorResults").textContent="কোনো ডোনার পাওয়া যায়নি।";return;}
-  rows.forEach(d=>{
-   const box=document.createElement("div");box.className="item";
-   const name=document.createElement("b");name.textContent=d.name||"সদস্য";
-   const detail=document.createElement("p");detail.className="muted";detail.textContent=(d.bloodGroup||"")+" · "+(d.district||"")+" · "+(d.upazila||"");
-   box.append(name,detail);
-   if(d.phoneVisible&&d.phone){const p=document.createElement("p");p.textContent="ফোন: "+d.phone;box.append(p);}
-   $("donorResults").append(box);
-  });
- }catch(e){$("donorResults").textContent="তালিকা লোড হয়নি: "+e.message;}
-};
-$("requestForm").onsubmit=async e=>{
- e.preventDefault();
- const n=Number($("rBags").value);if(!Number.isInteger(n)||n<1||n>10)return msg("১ থেকে ১০-এর মধ্যে পূর্ণ সংখ্যা লিখুন।","error");
- const d={createdBy:currentUser.uid,bloodGroup:$("rBlood").value,bags:n,hospital:$("rHospital").value.trim(),division:$("rDivision").value.trim(),district:$("rDistrict").value.trim(),upazila:$("rUpazila").value.trim(),neededDate:$("rDate").value,details:$("rDetails").value.trim(),status:"pending",createdAt:serverTimestamp()};
- try{await addDoc(collection(db,"bloodRequests"),d);$("requestForm").reset();msg("রক্তের অনুরোধ প্রকাশ হয়েছে।","success");loadRequests();}
- catch(e){msg("অনুরোধ প্রকাশ হয়নি: "+e.message,"error");}
-};
-async function loadRequests(){
- if(!currentUser)return;$("requestResults").textContent="লোড হচ্ছে...";
- try{
-  const s=await getDocs(collection(db,"bloodRequests")),rows=s.docs.map(x=>({id:x.id,...x.data()}));
-  rows.sort((a,b)=>(b.neededDate||"").localeCompare(a.neededDate||""));$("requestResults").innerHTML="";
-  if(!rows.length){$("requestResults").textContent="এখনো কোনো অনুরোধ নেই।";return;}
-  rows.forEach(r=>{
-   const box=document.createElement("div");box.className="item";
-   const b=document.createElement("b");b.textContent=(r.bloodGroup||"")+" · "+r.bags+" ব্যাগ";
-   const p=document.createElement("p");p.className="muted";p.textContent=(r.hospital||"")+" · "+(r.district||"")+" · প্রয়োজন: "+(r.neededDate||"");
-   const st=document.createElement("span");st.className="pill";st.textContent=r.status||"pending";box.append(b,p,st);
-   if(r.details){const d=document.createElement("p");d.textContent=r.details;box.append(d);}
-   if(r.createdBy===currentUser.uid){const del=document.createElement("button");del.className="secondary";del.textContent="আমার অনুরোধ মুছুন";del.onclick=async()=>{if(confirm("মুছতে চাও?")){await deleteDoc(doc(db,"bloodRequests",r.id));loadRequests();}};box.append(del);}
-   $("requestResults").append(box);
-  });
- }catch(e){$("requestResults").textContent="লোড হয়নি: "+e.message;}
-}
-$("historyForm").onsubmit=async e=>{
- e.preventDefault();
- try{await addDoc(collection(db,"donations"),{uid:currentUser.uid,date:$("dDate").value,hospital:$("dHospital").value.trim(),district:$("dDistrict").value.trim(),createdAt:serverTimestamp()});$("historyForm").reset();msg("রেকর্ড সংরক্ষিত হয়েছে। এটি সদস্যের দেওয়া তথ্য, যাচাইকৃত নয়।","success");loadHistory();}
- catch(e){msg("সংরক্ষণ হয়নি: "+e.message,"error");}
-};
-async function loadHistory(){
- if(!currentUser)return;$("historyResults").textContent="লোড হচ্ছে...";
- try{
-  const s=await getDocs(query(collection(db,"donations"),where("uid","==",currentUser.uid))),rows=s.docs.map(x=>x.data()).sort((a,b)=>(b.date||"").localeCompare(a.date||""));
-  $("historyResults").innerHTML="";
-  if(!rows.length){$("historyResults").textContent="এখনো কোনো রেকর্ড নেই।";return;}
-  rows.forEach(r=>{const d=document.createElement("div");d.className="item";const b=document.createElement("b");b.textContent=r.date;const p=document.createElement("p");p.className="muted";p.textContent=(r.hospital||"")+" · "+(r.district||"");d.append(b,p);$("historyResults").append(d);});
- }catch(e){$("historyResults").textContent="লোড হয়নি: "+e.message;}
-}
-const districts=["ঢাকা","গাজীপুর","নারায়ণগঞ্জ","নরসিংদী","টাঙ্গাইল","কিশোরগঞ্জ","মানিকগঞ্জ","মুন্সিগঞ্জ","ময়মনসিংহ","জামালপুর","শেরপুর","নেত্রকোনা","ফরিদপুর","রাজবাড়ী","গোপালগঞ্জ","মাদারীপুর","শরীয়তপুর","চট্টগ্রাম","কক্সবাজার","কুমিল্লা","ব্রাহ্মণবাড়িয়া","চাঁদপুর","ফেনী","নোয়াখালী","লক্ষ্মীপুর","খাগড়াছড়ি","রাঙামাটি","বান্দরবান","রাজশাহী","নাটোর","নওগাঁ","চাঁপাইনবাবগঞ্জ","পাবনা","সিরাজগঞ্জ","বগুড়া","জয়পুরহাট","রংপুর","দিনাজপুর","কুড়িগ্রাম","গাইবান্ধা","নীলফামারী","লালমনিরহাট","পঞ্চগড়","ঠাকুরগাঁও","খুলনা","যশোর","সাতক্ষীরা","বাগেরহাট","নড়াইল","মাগুরা","ঝিনাইদহ","কুষ্টিয়া","চুয়াডাঙ্গা","মেহেরপুর","বরিশাল","ভোলা","পটুয়াখালী","বরগুনা","পিরোজপুর","ঝালকাঠি","সিলেট","মৌলভীবাজার","হবিগঞ্জ","সুনামগঞ্জ"];
-function renderDistricts(){
- const q=$("districtSearch").value.trim().toLowerCase();$("districtList").innerHTML="";
- districts.filter(d=>d.toLowerCase().includes(q)).forEach(d=>{
-  const b=document.createElement("button");b.className="secondary";b.style.cssText="width:100%;text-align:left;margin:3px 0";
-  b.textContent="📍 "+d;b.onclick=()=>{showPage("blood");$("searchDistrict").value=d;$("searchBtn").click();};$("districtList").append(b);
+function msg(t){const el=$("message");el.textContent=t;el.style.display="block";setTimeout(()=>el.style.display="none",3500)}
+function safe(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function fillDistricts(){
+ ["searchDistrict","donorDistrict","reqDistrict","profileDistrict"].forEach(id=>{
+  const el=$(id);if(!el)return;
+  el.innerHTML='<option value="">জেলা নির্বাচন করো</option>'+allDistricts.map(d=>`<option>${d}</option>`).join("");
  });
 }
-$("districtSearch").oninput=renderDistricts;
-$("collegeSubmit").onclick=()=>msg("কলেজ নেটওয়ার্কের নিবন্ধন ব্যবস্থা পরবর্তী ডেটাবেজ আপডেটে যোগ হবে।");
-$("settingsLogout").onclick=()=>signOut(auth);
-$("logoutBtn").onclick=()=>signOut(auth);
+window.showRegister=()=>{$("loginForm").classList.add("hidden");$("registerForm").classList.remove("hidden")};
+window.showLogin=()=>{$("registerForm").classList.add("hidden");$("loginForm").classList.remove("hidden")};
 
-// Android / browser Back navigation
-history.replaceState({page:"home"},"","#home");
-function pushPageState(p){history.pushState({page:p},"","#"+p);}
-const originalShowPage=showPage;
-function navigate(p){originalShowPage(p,false);pushPageState(p);}
-document.querySelectorAll("[data-page]").forEach(b=>b.onclick=()=>navigate(b.dataset.page));
-document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>navigate(b.dataset.go));
-window.addEventListener("popstate",e=>{
- const p=e.state?.page||"home";
- originalShowPage(p,false);
+window.login=async()=>{
+ try{await signInWithEmailAndPassword(auth,$("loginEmail").value.trim(),$("loginPassword").value);msg("লগইন সফল হয়েছে");}
+ catch(e){msg("লগইন হয়নি: "+e.message)}
+};
+window.register=async()=>{
+ const name=$("regName").value.trim(),email=$("regEmail").value.trim(),password=$("regPassword").value;
+ if(!name||!email||password.length<6)return msg("নাম, ইমেইল ও কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দাও");
+ try{
+  const c=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",c.user.uid),{name,email,phone:"",bloodGroup:"",division:"",district:"",upazila:"",address:"",createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  msg("অ্যাকাউন্ট তৈরি হয়েছে");
+ }catch(e){msg("রেজিস্ট্রেশন হয়নি: "+e.message)}
+};
+
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;
+ if(!user){$("app").classList.add("hidden");$("authScreen").classList.remove("hidden");return}
+ try{
+  const ref=doc(db,"users",user.uid),snap=await getDoc(ref);
+  if(snap.exists())profile=snap.data();
+  else{
+   profile={name:user.displayName||"সদস্য",email:user.email||"",phone:"",bloodGroup:"",division:"",district:"",upazila:"",address:""};
+   await setDoc(ref,{...profile,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+  }
+  $("authScreen").classList.add("hidden");$("app").classList.remove("hidden");
+  updateProfileUI();loadRequests();loadHistory();
+ }catch(e){msg("প্রোফাইল লোড হয়নি: "+e.message)}
 });
+
+function updateProfileUI(){
+ $("welcomeName").textContent=profile.name||"সদস্য";
+ $("profileName").value=profile.name||"";
+ $("profilePhone").value=profile.phone||"";
+ $("profileGroup").value=profile.bloodGroup||"";
+ $("profileDivision").value=profile.division||"";
+ $("profileDistrict").value=profile.district||"";
+ $("profileUpazila").value=profile.upazila||"";
+ $("profileArea").value=profile.address||"";
+ $("profileEmail").textContent=currentUser?.email||"";
+}
+window.saveProfile=async()=>{
+ try{
+  const data={name:$("profileName").value.trim(),phone:$("profilePhone").value.trim(),bloodGroup:$("profileGroup").value,division:$("profileDivision").value.trim(),district:$("profileDistrict").value,upazila:$("profileUpazila").value.trim(),address:$("profileArea").value.trim(),email:currentUser.email,updatedAt:serverTimestamp()};
+  if(!data.name)return msg("নাম লিখো");
+  await setDoc(doc(db,"users",currentUser.uid),data,{merge:true});
+  profile={...profile,...data};updateProfileUI();msg("প্রোফাইল আপডেট হয়েছে");
+ }catch(e){msg("আপডেট হয়নি: "+e.message)}
+};
+window.logout=async()=>{if(confirm("লগআউট করতে চাও?"))await signOut(auth)};
+
+window.openPage=(id,button)=>{
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id)?.classList.add("active");
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.remove("active"));
+ if(button)button.classList.add("active");
+ else document.querySelector(`.bottom button[data-page="${id}"]`)?.classList.add("active");
+ history.pushState({page:id},"","#"+id);
+ if(id==="request")loadRequests();
+ if(id==="history")loadHistory();
+};
+window.addEventListener("popstate",()=>{
+ const id=location.hash.replace("#","")||"home";
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id)?.classList.add("active");
+ document.querySelectorAll(".bottom button").forEach(b=>b.classList.toggle("active",b.dataset.page===id));
+});
+
+window.saveDonor=async()=>{
+ const group=$("donorGroup").value,district=$("donorDistrict").value;
+ if(!$("ageConfirm").checked)return msg("এই নিবন্ধন শুধু ১৮ বছর বা তার বেশি বয়সীদের জন্য।");
+ if(!group||!district)return msg("রক্তের গ্রুপ ও জেলা নির্বাচন করো");
+ const visible=$("phoneVisible").checked,phone=$("donorPhone").value.trim();
+ if(visible&&!phone)return msg("ফোন প্রকাশ করতে চাইলে নম্বর দিতে হবে");
+ try{
+  const data={uid:currentUser.uid,name:profile.name||"সদস্য",bloodGroup:group,division:$("donorDivision").value.trim(),district,upazila:$("donorUpazila").value.trim(),area:$("donorArea").value.trim(),phoneVisible:visible,donorInterested:true,ageConfirmed:true,updatedAt:serverTimestamp()};
+  if(visible)data.phone=phone;
+  await setDoc(doc(db,"publicDonors",currentUser.uid),data);
+  msg("ডোনার তথ্য সংরক্ষণ হয়েছে");
+ }catch(e){msg("সংরক্ষণ হয়নি: "+e.message)}
+};
+
+window.searchDonors=async()=>{
+ const group=$("searchGroup").value,district=$("searchDistrict").value,box=$("donorResults");
+ box.textContent="খোঁজা হচ্ছে...";
+ try{
+  const snap=await getDocs(collection(db,"publicDonors"));
+  let rows=snap.docs.map(d=>d.data()).filter(d=>(!group||d.bloodGroup===group)&&(!district||d.district===district)&&d.donorInterested===true);
+  if(!rows.length){box.textContent="কোনো ডোনার পাওয়া যায়নি।";return}
+  box.innerHTML=rows.map(d=>`<div class="item"><b>${safe(d.name)} <span class="pill">${safe(d.bloodGroup)}</span></b><small>${safe(d.district)} · ${safe(d.upazila||"")}</small>${d.phoneVisible&&d.phone?`<a href="tel:${safe(d.phone)}">📞 কল করুন</a>`:"<small>ফোন নম্বর প্রকাশ করা হয়নি</small>"}</div>`).join("");
+ }catch(e){box.textContent="ডোনার তালিকা লোড হয়নি: "+e.message}
+};
+
+window.createRequest=async()=>{
+ const group=$("reqGroup").value,bags=Number($("reqBags").value),hospital=$("reqHospital").value.trim(),district=$("reqDistrict").value,phone=$("reqPhone").value.trim();
+ if(!group||!hospital||!district||!phone)return msg("প্রয়োজনীয় তথ্য পূরণ করো");
+ if(!Number.isInteger(bags)||bags<1||bags>10)return msg("ইউনিট ১ থেকে ১০-এর মধ্যে পূর্ণসংখ্যা হতে হবে");
+ try{
+  await addDoc(collection(db,"bloodRequests"),{uid:currentUser.uid,createdBy:currentUser.uid,name:profile.name||"সদস্য",bloodGroup:group,bags,hospital,district,area:$("reqArea").value.trim(),neededAt:$("reqDate").value,phone,details:$("reqDetails").value.trim(),status:"open",createdAt:serverTimestamp()});
+  msg("রক্তের অনুরোধ প্রকাশ হয়েছে");loadRequests();
+ }catch(e){msg("অনুরোধ প্রকাশ হয়নি: "+e.message)}
+};
+async function loadRequests(){
+ const box=$("requestList");if(!box||!currentUser)return;
+ try{
+  const snap=await getDocs(collection(db,"bloodRequests"));
+  const rows=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).slice(0,30);
+  box.innerHTML=rows.length?rows.map(d=>`<div class="item"><b>${safe(d.bloodGroup)} · ${safe(d.bags)} ইউনিট</b><small>${safe(d.hospital)} · ${safe(d.district)} · ${safe(d.area||"")}</small><small>যোগাযোগ: ${safe(d.phone||"প্রকাশ করা হয়নি")}</small><small>অবস্থা: ${safe(d.status||"open")}</small></div>`).join(""):"এখনো কোনো রক্তের অনুরোধ নেই।";
+ }catch(e){box.textContent="অনুরোধ লোড হয়নি: "+e.message}
+}
+window.addDonation=async()=>{
+ const date=$("donationDate").value;if(!date)return msg("তারিখ নির্বাচন করো");
+ try{
+  await addDoc(collection(db,"donations"),{uid:currentUser.uid,date,place:$("donationPlace").value.trim(),createdAt:serverTimestamp()});
+  msg("রেকর্ড সংরক্ষণ হয়েছে");loadHistory();
+ }catch(e){msg("রেকর্ড সংরক্ষণ হয়নি: "+e.message)}
+};
+async function loadHistory(){
+ const box=$("historyList");if(!box||!currentUser)return;
+ try{
+  const snap=await getDocs(query(collection(db,"donations"),where("uid","==",currentUser.uid)));
+  const rows=snap.docs.map(d=>d.data()).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  box.innerHTML=`<p><b>মোট রেকর্ড: ${rows.length} বার</b></p>`+(rows.length?rows.map(d=>`<div class="item"><b>${safe(d.date)}</b><small>${safe(d.place||"স্থান উল্লেখ করা হয়নি")}</small></div>`).join(""):"এখনো কোনো রেকর্ড নেই।");
+ }catch(e){box.textContent="ইতিহাস লোড হয়নি: "+e.message}
+}
+
+function renderDistricts(list){
+ $("districtList").innerHTML=list.map(d=>`<div class="item"><b>${safe(d)}</b><small>জেলা</small></div>`).join("");
+}
+window.filterDistricts=()=>{
+ const term=$("districtFilter").value.trim();
+ renderDistricts(allDistricts.filter(d=>d.includes(term)));
+};
+fillDistricts();renderDistricts(allDistricts);
 </script>
 </body>
-  </html>
+     </html>
